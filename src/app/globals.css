@@ -246,17 +246,6 @@ img {
     clip-path: inset(0 round var(--frame-radius));
   }
 
-  .project-slot::before,
-  .project-slot::after {
-    @apply pointer-events-none absolute inset-0 z-1 border border-black/20;
-    content: '';
-    border-radius: inherit;
-  }
-
-  .project-slot::after {
-    @apply border-white/30 mix-blend-overlay;
-  }
-
   .minecraft-projects {
     @apply grid grid-cols-2 items-start gap-3 desktop:-mx-6 desktop:mt-4 desktop:gap-6 desktop:pb-12 xl:-mx-10;
   }
