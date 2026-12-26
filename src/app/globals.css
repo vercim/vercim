@@ -246,7 +246,7 @@ img {
   }
 
   .project-slot > video {
-    opacity: 0.25;
+    opacity: 0.3;
     border-radius: inherit;
     clip-path: inset(0 round var(--frame-radius));
   }

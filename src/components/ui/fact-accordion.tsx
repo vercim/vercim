@@ -4,7 +4,7 @@ const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
   {
     icon: 'mods',
     topic: 'Tech Stack',
-    hint: "2+ years as a Luau developer, experienced with backend and web development, data bases. I mainly work with Java.",
+    hint: "4+ years in Python, 2+ years as a Luau developer, experienced with backend and web development, data bases. Right now i mainly work with Java.",
   },
   {
     icon: 'speed',
@@ -19,7 +19,7 @@ const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
   {
     icon: 'rank',
     topic: 'Certification',
-    hint: 'I have verified developer status in the Roblox Community and over 100,000 downloads of my Minecraft mods.',
+    hint: 'I have verified developer status in the Roblox Community and over 100,000 downloads of my minecraft mods.',
   },
 ];
 
