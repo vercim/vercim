@@ -1,28 +1,11 @@
-import type { ReactNode } from 'react';
-
 import { CloudShader } from '@/components/ui/cloud-shader';
 import { ContactList } from '@/components/ui/contact-list';
+import { HeroCloudText } from '@/components/ui/hero-cloud-text';
 import { contacts } from '@/data/social';
 
 const contactMaskId = 'hero-contact-clouds';
 const paragraphMaskId = 'hero-paragraph-clouds';
 const maskCanvasIds = [contactMaskId, paragraphMaskId];
-
-function HeroCloudText({ maskId, alignEnd, children }: {
-  maskId: string;
-  alignEnd?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <div className={alignEnd ? 'hero-cloud-text self-end' : 'hero-cloud-text'}>
-      <canvas id={maskId} aria-hidden="true" />
-      {children}
-      <div className="hero-cloud-text__overlay" aria-hidden="true" inert>
-        {children}
-      </div>
-    </div>
-  );
-}
 
 export function HeroSection() {
   return (
@@ -46,9 +29,7 @@ export function HeroSection() {
         </filter>
       </svg>
 
-      <HeroCloudText maskId={contactMaskId}>
-        <ContactList usernames={contacts} />
-      </HeroCloudText>
+      <ContactList maskId={contactMaskId} usernames={contacts} />
       <HeroCloudText maskId={paragraphMaskId} alignEnd>
         <p className="paragraph-copy hero-copy text-right">
           {'I love to make inspiring and astonishing things.\nSend me a message if u want but please be concise :)'}
