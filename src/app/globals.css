@@ -264,7 +264,7 @@ img {
   }
 
   .minecraft-projects {
-    @apply grid grid-cols-2 items-start gap-3 desktop:-mx-6 desktop:mt-4 desktop:gap-6 desktop:pb-12 xl:-mx-10;
+    @apply grid items-start desktop:grid-cols-2 desktop:-mx-6 desktop:mt-4 desktop:gap-6 desktop:pb-12 xl:-mx-10;
   }
 
   .roblox-showcase .project-slot:not(:has(> video[src])) {
@@ -315,26 +315,18 @@ img {
   }
 
   @variant max-desktop {
+    .minecraft-projects > .project-slot:last-child,
+    .roblox-visuals > .project-slot {
+      display: none;
+    }
+
     .roblox-showcase {
-      @apply grid-cols-2 grid-rows-[auto_auto_1fr] gap-x-4;
+      @apply grid-rows-[auto_auto_1fr];
     }
 
     .roblox-content,
     .roblox-visuals {
       @apply contents;
-    }
-
-    .roblox-showcase .showcase-copy,
-    .roblox-visuals .showcase-art {
-      @apply col-span-full;
-    }
-
-    .roblox-content > .project-slot {
-      @apply col-start-2 row-start-2;
-    }
-
-    .roblox-visuals > .project-slot {
-      @apply col-start-1 row-start-2;
     }
   }
 

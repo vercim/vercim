@@ -15,6 +15,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
 
     const videos = Array.from(root.querySelectorAll<HTMLVideoElement>('.project-slot video'));
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktop = window.matchMedia('(min-width: 42.5rem)');
     const pool = new Set(clips);
     const current = new Map<HTMLVideoElement, string>();
     let remaining: string[] = [];
@@ -80,21 +81,38 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       video.addEventListener('ended', onEnded);
       video.addEventListener('error', onError);
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !current.size && pool.size) {
-        videos.slice(0, pool.size).forEach(advance);
+    function syncSlots() {
+      const active = videos.slice(0, desktop.matches ? 2 : 1);
+      for (const video of current.keys()) {
+        if (active.includes(video)) continue;
+        const src = current.get(video)!;
+        current.delete(video);
+        remaining.push(src);
+        video.removeAttribute('src');
+        video.load();
+      }
+      if (visible) {
+        for (const video of active) {
+          if (!current.has(video) && current.size < pool.size) advance(video);
+        }
       }
       syncPlayback();
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncSlots();
     });
     observer.observe(root);
     document.addEventListener('visibilitychange', syncPlayback);
     motion.addEventListener('change', syncPlayback);
+    desktop.addEventListener('change', syncSlots);
 
     return () => {
       observer.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
       motion.removeEventListener('change', syncPlayback);
+      desktop.removeEventListener('change', syncSlots);
       for (const video of videos) {
         video.removeEventListener('ended', onEnded);
         video.removeEventListener('error', onError);

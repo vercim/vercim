@@ -32,7 +32,7 @@ export async function MinecraftSection() {
         </p>
 
         <div className="minecraft-projects">
-          <ProjectSlot className="mt-[22%]" />
+          <ProjectSlot className="desktop:mt-[22%]" />
           <ProjectSlot />
         </div>
       </div>
