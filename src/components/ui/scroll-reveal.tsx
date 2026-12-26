@@ -2,9 +2,6 @@
 
 import { useEffect } from 'react';
 
-// Marks every [data-reveal] block with .is-visible once it scrolls into view,
-// which starts its reveal animations. Without JavaScript the noscript style
-// keeps the content visible.
 export function ScrollReveal() {
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -22,9 +19,5 @@ export function ScrollReveal() {
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <noscript>
-      <style>{'.hero__sky, .reveal__line, [data-reveal] .reveal__fade { animation: none; }'}</style>
-    </noscript>
-  );
+  return null;
 }
