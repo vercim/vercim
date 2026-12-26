@@ -69,9 +69,8 @@ html[data-near-page-end] {
 }
 
 @media not all and (forced-colors: active) {
-  /* WebKit dims opaque highlights. Float alpha keeps the rendered color exact. */
   body {
-    --selection-background: color(srgb 0 0 0 / 0.99999);
+    --selection-background: rgb(0 0 0 / 50%);
     --selection-text: #fff;
   }
 
@@ -79,7 +78,7 @@ html[data-near-page-end] {
   .text-on-dark-muted,
   .roblox-showcase,
   .text-on-sky {
-    --selection-background: color(srgb 1 1 1 / 0.99999);
+    --selection-background: rgb(255 255 255 / 50%);
     --selection-text: #000;
   }
 
@@ -121,6 +120,12 @@ img {
     --parallax-translate-y: calc((var(--pointer-y, 0.5) - 0.5) * 12px);
     --parallax-duration: 560ms;
   }
+}
+
+@property --bento-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
 }
 
 @layer components {
@@ -247,7 +252,7 @@ img {
   }
 
   .bento-layout {
-    @apply grid w-full items-center gap-10 desktop:gap-6 lg:gap-12;
+    @apply mx-auto grid w-full max-w-7xl items-center gap-10 desktop:gap-6 lg:gap-12;
     @variant lg {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }
@@ -311,61 +316,47 @@ img {
   @variant desktop {
     .bento-facts {
       width: 100%;
-      max-width: 42rem;
       container-type: inline-size;
-      --bento-strip-width: --spacing(11);
+      --bento-closed-width: --spacing(14);
+      --bento-open-width: calc(100cqi - 3 * (var(--bento-closed-width) + var(--bento-gap)));
 
-      @variant lg { --bento-strip-width: --spacing(14); }
+      @variant max-lg {
+        --bento-open-width: min(32.25rem, calc(100cqi - 3 * (--spacing(11) + var(--bento-gap))));
+        --bento-closed-width: calc((100cqi - var(--bento-open-width) - 3 * var(--bento-gap)) / 3);
+      }
     }
 
     .bento-fact {
-      @apply flex-none;
-      flex-basis: var(--bento-strip-width);
-      @media (prefers-reduced-motion: no-preference) {
-        transition: flex-grow var(--bento-duration) var(--bento-easing);
-      }
-    }
-
-    .bento-fact-topic {
-      @apply absolute inset-y-0 start-0 h-auto flex-row-reverse items-center;
-      writing-mode: vertical-rl;
-      inline-size: 100%;
-      block-size: calc(var(--bento-strip-width) - 2px);
-      padding-block: 0;
-      padding-inline: --spacing(5);
+      /* Keep the row filled even when a transition reverses mid-flight. */
+      flex: calc(4 * var(--bento-progress)) 0 var(--bento-closed-width);
 
       @media (prefers-reduced-motion: no-preference) {
-        transition: opacity 200ms ease-in-out;
-      }
-    }
-
-    .bento-fact-expanded-topic {
-      opacity: 0;
-
-      @media (prefers-reduced-motion: no-preference) {
-        transition: opacity 150ms ease-in-out;
+        transition: --bento-progress var(--bento-duration) var(--bento-easing);
       }
     }
 
     .bento-fact:has(:checked) {
-      @apply grow;
+      --bento-progress: 1;
+    }
 
-      .bento-fact-topic { opacity: 0; }
-      .bento-fact-expanded-topic {
-        opacity: 1;
-        transition-delay: 125ms;
-      }
-      .bento-fact-reveal { clip-path: inset(0); }
+    .bento-fact-topic {
+      @apply absolute inset-0 h-auto flex-row-reverse items-center;
+      writing-mode: vertical-rl;
+      inline-size: 100%;
+      block-size: 100%;
+      padding-block: 0;
+      padding-inline: --spacing(5);
+      opacity: calc(1 - 4 * var(--bento-progress));
     }
 
     .bento-fact-reveal {
       @apply absolute inset-y-0 start-0 block;
-      /* Lay out the content at the expanded width throughout the transition. */
-      width: calc(100cqi - 3 * (var(--bento-strip-width) + var(--bento-gap)) - 2px);
-      clip-path: inset(0 100% 0 0);
+      /* Keep line breaks stable and fade in only after the vertical label disappears. */
+      width: calc(var(--bento-open-width) - 2px);
+      opacity: calc(2 * var(--bento-progress) - 0.6);
 
       @media (prefers-reduced-motion: no-preference) {
-        transition: clip-path var(--bento-duration) var(--bento-easing), visibility var(--bento-duration);
+        transition: visibility var(--bento-duration);
       }
     }
 
@@ -375,30 +366,6 @@ img {
 
     .bento-fact-content .bento-icon {
       @apply order-none my-auto w-24 max-w-full self-center lg:w-32 xl:w-40;
-    }
-
-    @variant max-lg {
-      .bento-facts {
-        max-width: none;
-        --bento-open-width: min(32.25rem, calc(100cqi - 3 * (var(--bento-strip-width) + var(--bento-gap))));
-        --bento-closed-width: calc((100cqi - var(--bento-open-width) - 3 * var(--bento-gap)) / 3);
-      }
-
-      .bento-fact {
-        flex-basis: var(--bento-closed-width);
-
-        @media (prefers-reduced-motion: no-preference) {
-          transition: flex-basis var(--bento-duration) var(--bento-easing);
-        }
-      }
-
-      .bento-fact:has(:checked) {
-        flex-basis: var(--bento-open-width);
-        flex-grow: 0;
-      }
-
-      .bento-fact-topic { block-size: 100%; }
-      .bento-fact-reveal { width: calc(var(--bento-open-width) - 2px); }
     }
   }
 }
@@ -428,8 +395,8 @@ img {
   }
 
   .hero-cloud-text[data-cloud-mask-ready='filter'] ::selection {
-    /* Full blue overrides the cloud mask across the selection. */
-    background-color: #f0f;
+    /* The SVG filter multiplies red by 1.1 for alpha. Full blue keeps the highlight white. */
+    background-color: rgb(calc(50% / 1.1) 0 255);
     color: #0ff;
   }
 
