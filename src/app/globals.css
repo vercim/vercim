@@ -250,10 +250,6 @@ img {
     background: color-mix(in srgb, var(--c-roblox-accent) 82%, white);
   }
 
-  .roblox-content > .project-slot {
-    background: color-mix(in srgb, var(--c-roblox-accent) 80%, var(--c-ink));
-  }
-
   .roblox-visuals .showcase-art {
     width: min(calc(100% + var(--inset-start) + var(--inset-end)), 70svh);
   }
