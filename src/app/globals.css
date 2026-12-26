@@ -238,7 +238,18 @@ img {
   }
 
   .project-slot {
-    @apply relative aspect-3/2 w-full overflow-hidden rounded-(--frame-radius) bg-ink/10;
+    @apply relative isolate aspect-3/2 w-full overflow-hidden rounded-(--frame-radius) bg-ink/10;
+  }
+
+  .project-slot::before,
+  .project-slot::after {
+    @apply pointer-events-none absolute inset-0 z-1 border border-white/20;
+    content: '';
+    border-radius: inherit;
+  }
+
+  .project-slot::after {
+    @apply border-white/30 mix-blend-overlay;
   }
 
   .minecraft-projects {
@@ -246,7 +257,6 @@ img {
   }
 
   .roblox-showcase .project-slot {
-    @apply ring-2 ring-white/20 ring-inset;
     background: color-mix(in srgb, var(--c-roblox-accent) 82%, white);
   }
 
