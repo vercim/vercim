@@ -241,9 +241,14 @@ img {
     @apply relative isolate aspect-3/2 w-full overflow-hidden rounded-(--frame-radius) bg-ink/10;
   }
 
+  .project-slot > video {
+    border-radius: inherit;
+    clip-path: inset(0 round var(--frame-radius));
+  }
+
   .project-slot::before,
   .project-slot::after {
-    @apply pointer-events-none absolute inset-0 z-1 border border-white/20;
+    @apply pointer-events-none absolute inset-0 z-1 border border-black/20;
     content: '';
     border-radius: inherit;
   }
