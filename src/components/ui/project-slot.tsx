@@ -127,6 +127,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
 
 export function ProjectSlot({ className = '' }: { className?: string }) {
   const [focused, setFocused] = useState(false);
+  const pointerType = useRef<string>(null);
 
   return (
     <button
@@ -134,13 +135,16 @@ export function ProjectSlot({ className = '' }: { className?: string }) {
       className={`project-slot ${className}`}
       aria-label="Highlight gameplay"
       aria-pressed={focused}
-      onClick={({ nativeEvent }) => {
-        if (nativeEvent instanceof PointerEvent && nativeEvent.pointerType === 'mouse') return;
+      onPointerDown={event => {
+        pointerType.current = event.pointerType;
+      }}
+      onClick={event => {
+        if (event.detail && pointerType.current === 'mouse') return;
         setFocused(value => !value);
       }}
       onBlur={() => setFocused(false)}
     >
-      <video className="size-full object-cover" muted playsInline preload="metadata" />
+      <video className="pointer-events-none size-full object-cover" draggable={false} muted playsInline preload="metadata" />
     </button>
   );
 }

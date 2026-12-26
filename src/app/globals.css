@@ -231,6 +231,10 @@ img {
 
   .project-slot {
     @apply relative isolate aspect-3/2 w-full overflow-hidden rounded-(--frame-radius) bg-ink/10;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
   }
 
   .project-slot:has(> video[src]) {
