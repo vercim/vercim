@@ -1,6 +1,7 @@
 import { ArtSlot } from '@/components/ui/art-slot';
-import { ProjectSlot } from '@/components/ui/project-slot';
+import { ProjectShowcase, ProjectSlot } from '@/components/ui/project-slot';
 import { SectionIcons } from '@/components/ui/section-icons';
+import gameplay from '@/data/gameplay.json';
 import { modAccounts } from '@/data/social';
 import { fetchModsOverview } from '@/lib/mods';
 
@@ -11,7 +12,8 @@ export async function MinecraftSection() {
   ));
 
   return (
-    <section
+    <ProjectShowcase
+      clips={gameplay.minecraft}
       id="mods"
       className="showcase minecraft-showcase page-gutters overflow-hidden max-desktop:gap-12"
       aria-labelledby="mods-title"
@@ -43,6 +45,6 @@ export async function MinecraftSection() {
         width={1175}
         height={1855}
       />
-    </section>
+    </ProjectShowcase>
   );
 }

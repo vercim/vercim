@@ -1,6 +1,7 @@
 import { ArtSlot } from '@/components/ui/art-slot';
-import { ProjectSlot } from '@/components/ui/project-slot';
+import { ProjectShowcase, ProjectSlot } from '@/components/ui/project-slot';
 import { SectionIcons } from '@/components/ui/section-icons';
+import gameplay from '@/data/gameplay.json';
 
 const robloxIcons = [
   { title: 'Roblox', iconUrl: '/roblox.png' },
@@ -10,7 +11,8 @@ const robloxIcons = [
 export function RobloxSection() {
   return (
     <div className="flow-root bg-linear-to-b/srgb from-frame to-dark">
-      <section
+      <ProjectShowcase
+        clips={gameplay.roblox}
         id="games"
         className="showcase framed-section roblox-showcase"
         aria-labelledby="games-title"
@@ -44,7 +46,7 @@ export function RobloxSection() {
             height={1495}
           />
         </div>
-      </section>
+      </ProjectShowcase>
     </div>
   );
 }
