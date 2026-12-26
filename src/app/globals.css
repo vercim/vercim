@@ -192,11 +192,11 @@ img {
 
   .contact-link > span {
     @apply ms-3 inline-block align-baseline bg-current opacity-0;
-    width: 0.85ex;
-    height: 1ex;
+    width: 1ex;
+    aspect-ratio: 1;
     clip-path: polygon(
-      0 0, 100% 0, 100% 76%, 85% 76%, 85% 22%,
-      12% 100%, 0 92%, 74% 13%, 0 13%
+      12% 0, 100% 0, 100% 88%, 80% 88%, 80% 34%,
+      14% 100%, 0 86%, 66% 20%, 12% 20%
     );
   }
 
