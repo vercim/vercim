@@ -17,7 +17,7 @@ export function ContactList({ usernames }: { usernames: typeof contacts }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                {label}<span aria-hidden="true">↗</span>
+                {label}<span aria-hidden="true" />
               </a>
             ) : (
               <button
@@ -26,7 +26,7 @@ export function ContactList({ usernames }: { usernames: typeof contacts }) {
                 aria-label={`${label} (copy username)`}
                 onClick={() => navigator.clipboard?.writeText(username).catch(() => {})}
               >
-                {label}<span aria-hidden="true">↙</span>
+                {label}<span aria-hidden="true" />
               </button>
             )}
           </li>
