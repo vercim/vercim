@@ -246,9 +246,21 @@ img {
   }
 
   .project-slot > video {
-    opacity: 0.5;
+    opacity: 0.25;
     border-radius: inherit;
     clip-path: inset(0 round var(--frame-radius));
+  }
+
+  @media (hover: hover) {
+    .project-slot:hover > video {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-slot > video {
+      transition: opacity 250ms ease;
+    }
   }
 
   .minecraft-projects {
