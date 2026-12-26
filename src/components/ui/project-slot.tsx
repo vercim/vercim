@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type ComponentPropsWithoutRef } from 'react';
+import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react';
 
 type ProjectShowcaseProps = ComponentPropsWithoutRef<'section'> & {
   clips: string[];
@@ -126,9 +126,21 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
 }
 
 export function ProjectSlot({ className = '' }: { className?: string }) {
+  const [focused, setFocused] = useState(false);
+
   return (
-    <div className={`project-slot ${className}`} aria-hidden="true">
+    <button
+      type="button"
+      className={`project-slot ${className}`}
+      aria-label="Highlight gameplay"
+      aria-pressed={focused}
+      onClick={({ nativeEvent }) => {
+        if (nativeEvent instanceof PointerEvent && nativeEvent.pointerType === 'mouse') return;
+        setFocused(value => !value);
+      }}
+      onBlur={() => setFocused(false)}
+    >
       <video className="size-full object-cover" muted playsInline preload="metadata" />
-    </div>
+    </button>
   );
 }

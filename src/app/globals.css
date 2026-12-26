@@ -251,6 +251,10 @@ img {
     clip-path: inset(0 round var(--frame-radius));
   }
 
+  .project-slot[aria-pressed="true"] > video {
+    opacity: 1;
+  }
+
   @media (hover: hover) {
     .project-slot:hover > video {
       opacity: 1;
