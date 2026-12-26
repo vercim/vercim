@@ -190,8 +190,8 @@ img {
     @apply cursor-pointer no-underline focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 focus-visible:outline-none;
   }
 
-  .contact-link > span {
-    @apply ms-3 inline-block align-baseline bg-current opacity-0;
+  .contact-arrow {
+    @apply pointer-events-none ms-3 inline-block align-baseline bg-current opacity-0;
     width: 1ex;
     aspect-ratio: 1;
     clip-path: polygon(
@@ -200,11 +200,11 @@ img {
     );
   }
 
-  button.contact-link > span {
+  button.contact-link + .contact-arrow {
     rotate: 180deg;
   }
 
-  .contact-link:is(:hover, :focus-visible) > span {
+  .contact-link:is(:hover, :focus-visible) + .contact-arrow {
     opacity: 1;
   }
 
