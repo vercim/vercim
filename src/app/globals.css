@@ -241,7 +241,12 @@ img {
     @apply relative isolate aspect-3/2 w-full overflow-hidden rounded-(--frame-radius) bg-ink/10;
   }
 
+  .project-slot:has(> video[src]) {
+    background: transparent;
+  }
+
   .project-slot > video {
+    opacity: 0.5;
     border-radius: inherit;
     clip-path: inset(0 round var(--frame-radius));
   }
@@ -250,7 +255,7 @@ img {
     @apply grid grid-cols-2 items-start gap-3 desktop:-mx-6 desktop:mt-4 desktop:gap-6 desktop:pb-12 xl:-mx-10;
   }
 
-  .roblox-showcase .project-slot {
+  .roblox-showcase .project-slot:not(:has(> video[src])) {
     background: color-mix(in srgb, var(--c-roblox-accent) 82%, white);
   }
 
