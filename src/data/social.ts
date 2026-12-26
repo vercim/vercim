@@ -8,7 +8,6 @@ const telegramUsername = 'kntex';
 const twitterUsername = 'vercims';
 
 export const contacts: Record<string, Contact> = {
-  mail: { username: 'lawsetri@gmail.com', copyText: 'lawsetri@gmail.com' },
   discord: { username: 'vercim' },
   telegram: {
     username: telegramUsername,
@@ -18,6 +17,7 @@ export const contacts: Record<string, Contact> = {
     username: twitterUsername,
     link: `https://x.com/${twitterUsername}`,
   },
+  mail: { username: 'lawsetri@gmail', copyText: 'lawsetri@gmail.com' },
 };
 
 // Accounts read by the download-count fetchers in src/lib.
