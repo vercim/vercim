@@ -8,16 +8,6 @@ import type { contacts } from '@/data/social';
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
-  const [copies, setCopies] = useState<Record<string, number>>({});
-
-  function copyContact(platform: string, username: string) {
-    navigator.clipboard?.writeText(username).then(() => {
-      setCopies(previous => ({
-        ...previous,
-        [platform]: (previous[platform] ?? 0) + 1,
-      }));
-    }).catch(() => {});
-  }
 
   return (
     <HeroCloudText maskId={maskId}>
@@ -52,14 +42,12 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
                   type="button"
                   {...interaction}
                   aria-label={`${label} (copy to clipboard)`}
-                  onClick={() => copyContact(platform, username)}
+                  onClick={() => navigator.clipboard?.writeText(username).catch(() => {})}
                 >
                   {label}
                 </button>
               )}
               <span
-                key={copies[platform] ?? 0}
-                data-copied={Boolean(copies[platform])}
                 className="contact-arrow"
                 data-visible={(hovered ?? focused) === platform}
                 aria-hidden="true"

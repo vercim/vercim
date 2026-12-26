@@ -208,18 +208,6 @@ img {
     opacity: 1;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .contact-arrow[data-copied='true'] {
-      animation: contact-copy 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    @keyframes contact-copy {
-      0%, 100% { translate: 0 0; }
-      35% { translate: 0 0.22em; }
-      0%, 90% { opacity: 1; }
-    }
-  }
-
   .showcase {
     @apply relative grid min-h-svh gap-8 pt-6 desktop:gap-12 xl:gap-16;
     grid-template-rows: auto 1fr;
