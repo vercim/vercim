@@ -245,20 +245,12 @@ img {
     @apply grid grid-cols-2 items-start gap-3 desktop:-mx-6 desktop:mt-4 desktop:gap-6 desktop:pb-12 xl:-mx-10;
   }
 
-  .roblox-projects {
-    @apply grid w-full self-end;
-  }
-
-  .roblox-projects > .project-slot {
-    @apply col-start-1 row-start-1 w-4/5;
-  }
-
   .roblox-showcase .project-slot {
     @apply ring-2 ring-white/20 ring-inset;
     background: color-mix(in srgb, var(--c-roblox-accent) 82%, white);
   }
 
-  .roblox-projects > .project-slot:last-child {
+  .roblox-content > .project-slot {
     background: color-mix(in srgb, var(--c-roblox-accent) 80%, var(--c-ink));
   }
 
@@ -288,8 +280,8 @@ img {
       @apply col-start-2 row-start-1 flex w-full max-w-xl flex-col gap-8 justify-self-end pb-12;
     }
 
-    .roblox-projects {
-      @apply w-3/4;
+    .roblox-content > .project-slot {
+      @apply mt-[12.75%] w-3/5 self-end;
     }
 
     .roblox-visuals {
@@ -307,8 +299,7 @@ img {
 
   @variant max-desktop {
     .roblox-showcase {
-      @apply grid-rows-[auto_auto_1fr] gap-x-4;
-      grid-template-columns: 4fr 5fr;
+      @apply grid-cols-2 grid-rows-[auto_auto_1fr] gap-x-4;
     }
 
     .roblox-content,
@@ -321,7 +312,7 @@ img {
       @apply col-span-full;
     }
 
-    .roblox-projects {
+    .roblox-content > .project-slot {
       @apply col-start-2 row-start-2;
     }
 

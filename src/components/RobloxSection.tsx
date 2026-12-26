@@ -30,10 +30,7 @@ export function RobloxSection() {
             </p>
           </div>
 
-          <div className="roblox-projects">
-            <ProjectSlot className="z-1" />
-            <ProjectSlot className="mt-[17%] justify-self-end" />
-          </div>
+          <ProjectSlot />
         </div>
 
         <div className="roblox-visuals">
