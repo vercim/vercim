@@ -5,7 +5,7 @@ export function SiteHeader() {
   return (
     <header id="top" className="flex h-header items-center justify-between gap-6 bg-frame px-5 font-normal">
       <svg
-        className="block h-auto w-7 shrink-0 text-ink"
+        className="block h-auto w-7 shrink-0 select-none text-ink"
         viewBox="0 2 16 12"
         role="img"
         aria-label="Vercim"

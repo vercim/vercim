@@ -88,6 +88,12 @@ html[data-near-page-end] {
     color: var(--selection-text);
     text-shadow: none;
   }
+
+  /* WebKit paints selection across the margins of framed sections. */
+  main > .flow-root::selection,
+  header > svg::selection {
+    background-color: transparent;
+  }
 }
 
 img {
