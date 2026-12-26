@@ -8,7 +8,7 @@ const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
   {
     icon: 'mods',
     topic: 'Tech Stack',
-    hint: "4+ years in Python, 2+ years as a Lua developer, experienced with backend and web development, data bases. Right now i mainly work with Java.",
+    hint: "4+ years in Python, 2+ years as a Lua developer, experienced with backend and web development, data bases. At the moment, I primarily work with Java.",
   },
   {
     icon: 'speed',
