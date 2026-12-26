@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { BentoIcon, type BentoIconName } from '@/components/ui/bento-icon';
 
@@ -29,6 +29,7 @@ const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
 
 export function FactAccordion() {
   const fieldsetRef = useRef<HTMLFieldSetElement>(null);
+  const [opened, setOpened] = useState<BentoIconName | null>(null);
 
   useEffect(() => {
     const fieldset = fieldsetRef.current;
@@ -73,6 +74,7 @@ export function FactAccordion() {
             className="absolute inset-0 z-10 size-full cursor-pointer opacity-0 checked:pointer-events-none"
             aria-describedby={`hint-${icon}`}
             defaultChecked={index === 0}
+            onChange={() => setOpened(icon)}
           />
           <label className="bento-fact-topic" htmlFor={`fact-${icon}`}>{topic}</label>
           <div className="bento-fact-reveal">
@@ -84,7 +86,7 @@ export function FactAccordion() {
                 >
                   {topic}
                 </span>
-                <BentoIcon name={icon} topic={topic} />
+                <BentoIcon name={icon} topic={topic} active={opened === icon} />
                 <p id={`hint-${icon}`} className="max-w-[32ch] text-base leading-snug font-normal text-pretty wrap-anywhere lg:text-lg xl:text-xl">
                   {hint}
                 </p>

@@ -1,7 +1,7 @@
 'use client';
 
 import { Lottie, type LottieHandle } from 'lottie-react';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import payment from '@/assets/lottie/payment.json';
 import clock from '@/assets/lottie/clock.json';
@@ -17,7 +17,7 @@ const animations = {
 
 export type BentoIconName = keyof typeof animations;
 
-export function BentoIcon({ name, topic }: { name: BentoIconName; topic: string }) {
+export function BentoIcon({ name, topic, active }: { name: BentoIconName; topic: string; active: boolean }) {
   const marker = name === 'mods' ? 'hover-pinch' : undefined;
   const lottieRef = useRef<LottieHandle>(null);
   const reduceMotion = useRef(false);
@@ -26,14 +26,7 @@ export function BentoIcon({ name, topic }: { name: BentoIconName; topic: string 
     reduceMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
 
-  const handleReady = () => {
-    const lottie = lottieRef.current;
-    if (!lottie) return;
-    if (marker) lottie.seek({ marker });
-    else lottie.seek({ percent: 50 });
-  };
-
-  const play = () => {
+  const play = useCallback(() => {
     const lottie = lottieRef.current;
     if (!lottie || reduceMotion.current) return;
     if (marker) {
@@ -42,6 +35,21 @@ export function BentoIcon({ name, topic }: { name: BentoIconName; topic: string 
     }
     lottie.stop();
     lottie.play();
+  }, [marker]);
+
+  useEffect(() => {
+    if (active) play();
+  }, [active, play]);
+
+  const handleReady = () => {
+    const lottie = lottieRef.current;
+    if (!lottie) return;
+    if (active && !reduceMotion.current) {
+      play();
+      return;
+    }
+    if (marker) lottie.seek({ marker });
+    else lottie.seek({ percent: 50 });
   };
 
   return (
