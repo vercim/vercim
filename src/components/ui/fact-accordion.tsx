@@ -37,10 +37,18 @@ export function FactAccordion() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const backward = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
-      if (!backward && event.key !== 'ArrowRight' && event.key !== 'ArrowDown') return;
-
       const target = event.target;
+      if (target instanceof HTMLInputElement && fieldset.contains(target)) {
+        if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          window.scrollBy({ top: event.key === 'ArrowUp' ? -40 : 40, behavior: 'instant' });
+        }
+        return;
+      }
+
+      const backward = event.key === 'ArrowLeft';
+      if (!backward && event.key !== 'ArrowRight') return;
+
       if (target === document.body) {
         const { top, bottom } = fieldset.getBoundingClientRect();
         if (top >= window.innerHeight || bottom <= 0) return;
