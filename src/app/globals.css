@@ -2,7 +2,7 @@
 
 /* ─── Colors ────────────────────────────────────────────── */
 :root {
-  --c-frame: #f1f0ec;
+  --c-frame: #f9f9f7;
   --c-ink: #0f1a2b;
   --c-muted: #6b6e74;
   --c-on-sky: #fff;
@@ -69,30 +69,23 @@ html[data-near-page-end] {
 }
 
 @media not all and (forced-colors: active) {
+  /* WebKit dims opaque highlights. Float alpha keeps the rendered color exact. */
   body {
-    --selection-background: var(--c-ink);
-  }
-
-  .text-black {
-    --selection-background: #000;
+    --selection-background: color(srgb 0 0 0 / 0.99999);
+    --selection-text: #fff;
   }
 
   .text-on-dark,
-  .roblox-showcase {
-    --selection-background: var(--c-on-dark);
-  }
-
+  .text-on-dark-muted,
+  .roblox-showcase,
   .text-on-sky {
-    --selection-background: var(--c-on-sky);
-  }
-
-  .text-on-dark-muted {
-    --selection-background: var(--c-on-dark-muted);
+    --selection-background: color(srgb 1 1 1 / 0.99999);
+    --selection-text: #000;
   }
 
   ::selection {
     background-color: var(--selection-background);
-    color: rgb(from var(--selection-background) calc(255 - r) calc(255 - g) calc(255 - b));
+    color: var(--selection-text);
     text-shadow: none;
   }
 }
@@ -491,8 +484,9 @@ img {
   }
 
   .hero-cloud-text[data-cloud-mask-ready='filter'] ::selection {
-    background-color: rgb(255 0 0);
-    color: rgb(0 255 0);
+    /* Full blue overrides the cloud mask across the selection. */
+    background-color: #f0f;
+    color: #0ff;
   }
 
   .hero-cloud-text[data-cloud-mask-ready='overlay'] > .hero-cloud-text__overlay {
