@@ -7,6 +7,7 @@ const telegramUsername = 'kntex';
 const twitterUsername = 'vercims';
 
 export const contacts: Record<string, Contact> = {
+  mail: { username: 'lawsetri@gmail.com' },
   discord: { username: 'vercim' },
   telegram: {
     username: telegramUsername,

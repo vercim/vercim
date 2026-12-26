@@ -7,7 +7,7 @@ Single-page portfolio on Vercel using Next.js App Router, React, strict TypeScri
 - `src/app/page.tsx` assembles the header, hero, Minecraft (`#mods`), Roblox (`#games`), bento (`#about`), and footer. Sections live in `src/components/` and shared UI in `src/components/ui/`.
 - Shared styles and tokens live in `src/app/globals.css`. Character art lives in `public/` and renders through `ArtSlot`.
 - Add gameplay MP4 files directly to `public/gameplay/minecraft/` or `public/gameplay/roblox/`. Both `pnpm dev` and `pnpm build` generate `src/data/gameplay.json` on startup. Restart the dev server after changing the file list.
-- Edit contacts and mod accounts in `src/data/social.ts`. Discord copies the username. Telegram and Twitter link to profiles.
+- Edit contacts and mod accounts in `src/data/social.ts`. Mail and Discord copy their contact values. Telegram and Twitter link to profiles.
 
 ## Code and design
 

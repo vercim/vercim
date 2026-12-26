@@ -57,7 +57,7 @@ export function ContactList({ usernames }: { usernames: typeof contacts }) {
               <button
                 type="button"
                 className="contact-link"
-                aria-label={`${label} (copy username)`}
+                aria-label={`${label} (copy to clipboard)`}
                 onClick={() => navigator.clipboard?.writeText(username).catch(() => {})}
               >
                 {label}
