@@ -190,6 +190,22 @@ img {
     @apply cursor-pointer no-underline focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 focus-visible:outline-none;
   }
 
+  .contact-link > span {
+    @apply ms-2 opacity-0;
+  }
+
+  .contact-link:is(:hover, :focus-visible) > span {
+    opacity: 1;
+  }
+
+  .hero-cloud-text {
+    &:has([data-contact='discord'] .contact-link:is(:hover, :focus-visible)) .hero-cloud-text__overlay [data-contact='discord'] span,
+    &:has([data-contact='telegram'] .contact-link:is(:hover, :focus-visible)) .hero-cloud-text__overlay [data-contact='telegram'] span,
+    &:has([data-contact='twitter'] .contact-link:is(:hover, :focus-visible)) .hero-cloud-text__overlay [data-contact='twitter'] span {
+      opacity: 1;
+    }
+  }
+
   .showcase {
     @apply relative grid min-h-svh gap-8 pt-6 desktop:gap-12 xl:gap-16;
     grid-template-rows: auto 1fr;

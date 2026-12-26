@@ -4,12 +4,12 @@ import type { contacts } from '@/data/social';
 
 export function ContactList({ usernames }: { usernames: typeof contacts }) {
   return (
-    <ul className="display-type flex flex-col items-start" role="list">
+    <ul className="display-type flex flex-col items-start max-[360px]:text-2xl!" role="list">
       {Object.entries(usernames).map(([platform, { username, link }]) => {
         const label = `${platform}: ${link ? '@' : ''}${username}`;
 
         return (
-          <li key={platform}>
+          <li key={platform} data-contact={platform}>
             {link ? (
               <a
                 className="contact-link"
@@ -17,7 +17,7 @@ export function ContactList({ usernames }: { usernames: typeof contacts }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                {label}
+                {label}<span aria-hidden="true">↗</span>
               </a>
             ) : (
               <button
@@ -26,7 +26,7 @@ export function ContactList({ usernames }: { usernames: typeof contacts }) {
                 aria-label={`${label} (copy username)`}
                 onClick={() => navigator.clipboard?.writeText(username).catch(() => {})}
               >
-                {label}
+                {label}<span aria-hidden="true">↙</span>
               </button>
             )}
           </li>
