@@ -237,7 +237,32 @@ img {
     @apply bg-roblox-accent pt-12 text-on-dark desktop:pt-16 xl:pt-20;
   }
 
-  .roblox-showcase > .showcase-art {
+  .project-slot {
+    @apply relative aspect-3/2 w-full overflow-hidden rounded-(--frame-radius) bg-ink/10;
+  }
+
+  .minecraft-projects {
+    @apply grid grid-cols-2 items-start gap-3 desktop:-mx-6 desktop:mt-4 desktop:gap-6 desktop:pb-12 xl:-mx-10;
+  }
+
+  .roblox-projects {
+    @apply grid w-full self-end;
+  }
+
+  .roblox-projects > .project-slot {
+    @apply col-start-1 row-start-1 w-4/5;
+  }
+
+  .roblox-showcase .project-slot {
+    @apply ring-2 ring-white/20 ring-inset;
+    background: color-mix(in srgb, var(--c-roblox-accent) 82%, white);
+  }
+
+  .roblox-projects > .project-slot:last-child {
+    background: color-mix(in srgb, var(--c-roblox-accent) 80%, var(--c-ink));
+  }
+
+  .roblox-visuals .showcase-art {
     width: min(calc(100% + var(--inset-start) + var(--inset-end)), 70svh);
   }
 
@@ -255,14 +280,53 @@ img {
       @apply w-full;
     }
 
-    .roblox-showcase > .showcase-copy {
-      @apply w-1/2 justify-self-end pb-8;
+    .roblox-showcase {
+      @apply grid-cols-2 grid-rows-1 gap-0;
     }
 
-    .roblox-showcase > .showcase-art {
-      @apply absolute bottom-0;
-      inset-inline-start: var(--inset-start);
-      width: 50vw;
+    .roblox-content {
+      @apply col-start-2 row-start-1 flex w-full max-w-xl flex-col gap-8 justify-self-end pb-12;
+    }
+
+    .roblox-projects {
+      @apply w-3/4;
+    }
+
+    .roblox-visuals {
+      @apply col-start-1 row-start-1 flex max-w-xl flex-col justify-between gap-12 pt-8;
+    }
+
+    .roblox-visuals > .project-slot {
+      @apply ms-[12%] w-3/5;
+    }
+
+    .roblox-visuals .showcase-art {
+      @apply w-[50vw] self-start;
+    }
+  }
+
+  @variant max-desktop {
+    .roblox-showcase {
+      @apply grid-rows-[auto_auto_1fr] gap-x-4;
+      grid-template-columns: 4fr 5fr;
+    }
+
+    .roblox-content,
+    .roblox-visuals {
+      @apply contents;
+    }
+
+    .roblox-showcase .showcase-copy,
+    .roblox-visuals .showcase-art {
+      @apply col-span-full;
+    }
+
+    .roblox-projects {
+      @apply col-start-2 row-start-2;
+    }
+
+    .roblox-visuals > .project-slot {
+      @apply col-start-1 row-start-2;
     }
   }
 

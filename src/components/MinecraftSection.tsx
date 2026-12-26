@@ -1,4 +1,5 @@
 import { ArtSlot } from '@/components/ui/art-slot';
+import { ProjectSlot } from '@/components/ui/project-slot';
 import { SectionIcons } from '@/components/ui/section-icons';
 import { modAccounts } from '@/data/social';
 import { fetchModsOverview } from '@/lib/mods';
@@ -27,6 +28,11 @@ export async function MinecraftSection() {
           I use modern tools for multiloader and muliversional development, and i 
           also provide full documentation, which makes it easier to release future updates.
         </p>
+
+        <div className="minecraft-projects">
+          <ProjectSlot className="mt-[22%]" />
+          <ProjectSlot />
+        </div>
       </div>
 
       <ArtSlot
