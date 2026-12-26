@@ -28,12 +28,12 @@ export function FactAccordion() {
     <fieldset className="bento-facts">
       <legend className="sr-only">Facts about working with me</legend>
       {facts.map(({ icon, topic, hint }, index) => (
-        <div key={icon} className="bento-fact" data-bento-card>
+        <div key={icon} className="bento-fact">
           <input
             id={`fact-${icon}`}
             type="radio"
             name="about-fact"
-            className="absolute inset-0 z-10 size-full cursor-pointer opacity-0"
+            className="absolute inset-0 z-10 size-full cursor-pointer opacity-0 checked:pointer-events-none"
             aria-describedby={`hint-${icon}`}
             defaultChecked={index === 0}
           />
@@ -47,7 +47,7 @@ export function FactAccordion() {
                 >
                   {topic}
                 </span>
-                <BentoIcon name={icon} />
+                <BentoIcon name={icon} topic={topic} />
                 <p id={`hint-${icon}`} className="max-w-[32ch] text-base leading-snug font-normal text-pretty wrap-anywhere lg:text-lg xl:text-xl">
                   {hint}
                 </p>

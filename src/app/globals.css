@@ -373,7 +373,7 @@ img {
     @apply relative min-w-0 overflow-hidden rounded-2xl border border-bento-border bg-bento-card;
   }
 
-  .bento-fact:has(:focus-visible) {
+  .bento-fact:has(input:focus-visible) {
     @apply outline-2 outline-offset-2;
   }
 
@@ -402,6 +402,7 @@ img {
     background: color-mix(in srgb, var(--c-on-dark) 10%, var(--c-dark));
 
     .bento-fact-reveal { @apply visible grid-rows-[1fr]; }
+    .bento-icon { @apply visible; }
 
     @variant max-desktop {
       .bento-fact-topic::after { content: none; }
@@ -409,7 +410,7 @@ img {
   }
 
   .bento-icon {
-    @apply aspect-square w-full;
+    @apply invisible aspect-square w-full cursor-pointer focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2;
   }
 
   .bento-fact-content .bento-icon {
@@ -443,7 +444,7 @@ img {
     }
 
     .bento-fact-topic {
-      @apply absolute inset-0 h-auto flex-row-reverse items-center;
+      @apply pointer-events-none absolute inset-0 h-auto flex-row-reverse items-center;
       writing-mode: vertical-rl;
       inline-size: 100%;
       block-size: 100%;

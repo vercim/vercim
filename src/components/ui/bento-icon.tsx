@@ -17,10 +17,9 @@ const animations = {
 
 export type BentoIconName = keyof typeof animations;
 
-export function BentoIcon({ name }: { name: BentoIconName }) {
+export function BentoIcon({ name, topic }: { name: BentoIconName; topic: string }) {
   const marker = name === 'mods' ? 'hover-pinch' : undefined;
   const lottieRef = useRef<LottieHandle>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useRef(false);
 
   useEffect(() => {
@@ -45,22 +44,15 @@ export function BentoIcon({ name }: { name: BentoIconName }) {
     lottie.play();
   };
 
-  const playRef = useRef(play);
-  useEffect(() => {
-    playRef.current = play;
-  });
-
-  useEffect(() => {
-    const card = rootRef.current?.closest('[data-bento-card]');
-    if (!card) return;
-    const handler = () => playRef.current();
-    card.addEventListener('click', handler);
-    return () => card.removeEventListener('click', handler);
-  }, []);
-
   return (
-    <div ref={rootRef} className="bento-icon" aria-hidden="true">
+    <button
+      type="button"
+      className="bento-icon"
+      aria-label={`Play ${topic} animation`}
+      onClick={play}
+    >
       <Lottie
+        aria-hidden="true"
         lottieRef={lottieRef}
         src={animations[name]}
         autoplay={false}
@@ -68,6 +60,6 @@ export function BentoIcon({ name }: { name: BentoIconName }) {
         subscriptions={{ ready: handleReady }}
         rendererSettings={{ preserveAspectRatio: 'xMidYMid meet' }}
       />
-    </div>
+    </button>
   );
 }
