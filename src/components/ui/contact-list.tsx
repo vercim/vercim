@@ -12,7 +12,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
   return (
     <HeroCloudText maskId={maskId}>
       <ul className="display-type flex flex-col items-start max-[360px]:text-2xl!" role="list">
-        {Object.entries(usernames).map(([platform, { username, link }]) => {
+        {Object.entries(usernames).map(([platform, { username, link, copyText = username }]) => {
           const label = `${platform}: ${link ? '@' : ''}${username}`;
 
           const interaction = {
@@ -42,7 +42,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
                   type="button"
                   {...interaction}
                   aria-label={`${label} (copy to clipboard)`}
-                  onClick={() => navigator.clipboard?.writeText(username).catch(() => {})}
+                  onClick={() => navigator.clipboard?.writeText(copyText).catch(() => {})}
                 >
                   {label}
                 </button>
