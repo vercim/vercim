@@ -1,3 +1,7 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+
 import { BentoIcon, type BentoIconName } from '@/components/ui/bento-icon';
 
 const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
@@ -24,8 +28,41 @@ const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
 ];
 
 export function FactAccordion() {
+  const fieldsetRef = useRef<HTMLFieldSetElement>(null);
+
+  useEffect(() => {
+    const fieldset = fieldsetRef.current;
+    if (!fieldset) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const backward = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+      if (!backward && event.key !== 'ArrowRight' && event.key !== 'ArrowDown') return;
+
+      const target = event.target;
+      if (target === document.body) {
+        const { top, bottom } = fieldset.getBoundingClientRect();
+        if (top >= window.innerHeight || bottom <= 0) return;
+      } else if (!(target instanceof HTMLButtonElement && fieldset.contains(target))) {
+        return;
+      }
+
+      const radios = Array.from(fieldset.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+      const current = radios.findIndex((radio) => radio.checked);
+      if (current < 0) return;
+
+      event.preventDefault();
+      const next = radios[(current + (backward ? -1 : 1) + radios.length) % radios.length];
+      next.focus();
+      next.click();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
-    <fieldset className="bento-facts">
+    <fieldset ref={fieldsetRef} className="bento-facts">
       <legend className="sr-only">Facts about working with me</legend>
       {facts.map(({ icon, topic, hint }, index) => (
         <div key={icon} className="bento-fact">
