@@ -37,10 +37,13 @@ export function HeroSection() {
 
       <svg className="absolute size-0" aria-hidden="true">
         <filter id="hero-cloud-text-mask" colorInterpolationFilters="sRGB">
-          {/* Red uses the cloud mask as-is. Green uses its inverse. */}
-          <feColorMatrix result="normal" values="0 0 1.45 0 -0.25  0 0 1.45 0 -0.25  0 0 1.45 0 -0.25  1.1 0 0 0 0" />
-          <feColorMatrix in="SourceGraphic" result="selected" values="0 0 -1.45 0 1.25  0 0 -1.45 0 1.25  0 0 -1.45 0 1.25  0 1.1 0 0 0" />
-          <feComposite in="normal" in2="selected" operator="arithmetic" k2={1} k3={1} />
+          {/* Blue controls cloud contrast. Green forces selected glyphs to black. */}
+          <feColorMatrix values="
+            0 -1.2 1.45 0 -0.25
+            0 -1.2 1.45 0 -0.25
+            0 -1.2 1.45 0 -0.25
+            1.1 1.1 0 0 0
+          " />
         </filter>
       </svg>
 
