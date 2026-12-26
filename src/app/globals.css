@@ -247,17 +247,29 @@ img {
     clip-path: inset(0 round var(--frame-radius));
   }
 
-  .project-slot[aria-pressed="true"] > video {
-    opacity: 1;
-  }
+  .project-slot[aria-pressed="true"] {
+    @apply shadow-xl shadow-ink/25;
 
-  @media (hover: hover) {
-    .project-slot:hover > video {
+    > video {
       opacity: 1;
     }
   }
 
+  @media (hover: hover) {
+    .project-slot:hover {
+      @apply shadow-xl shadow-ink/25;
+
+      > video {
+        opacity: 1;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    .project-slot {
+      transition: box-shadow 250ms ease;
+    }
+
     .project-slot > video {
       transition: opacity 250ms ease;
     }
