@@ -69,8 +69,9 @@ html[data-near-page-end] {
 }
 
 @media not all and (forced-colors: active) {
+  /* WebKit dims opaque highlights. Float alpha keeps the rendered color exact. */
   body {
-    --selection-background: rgb(0 0 0 / 50%);
+    --selection-background: color(srgb 0 0 0 / 0.99999);
     --selection-text: #fff;
   }
 
@@ -78,7 +79,7 @@ html[data-near-page-end] {
   .text-on-dark-muted,
   .roblox-showcase,
   .text-on-sky {
-    --selection-background: rgb(255 255 255 / 50%);
+    --selection-background: color(srgb 1 1 1 / 0.99999);
     --selection-text: #000;
   }
 
@@ -395,8 +396,8 @@ img {
   }
 
   .hero-cloud-text[data-cloud-mask-ready='filter'] ::selection {
-    /* The SVG filter multiplies red by 1.1 for alpha. Full blue keeps the highlight white. */
-    background-color: rgb(calc(50% / 1.1) 0 255);
+    /* Full blue overrides the cloud mask across the selection. */
+    background-color: #f0f;
     color: #0ff;
   }
 
