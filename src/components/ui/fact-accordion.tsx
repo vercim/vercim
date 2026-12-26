@@ -4,17 +4,17 @@ const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
   {
     icon: 'mods',
     topic: 'Tech Stack',
-    hint: "Two+ years as a Luau developer, experienced with backend and web development. I mainly work with Java. I've been working in video editing and motion design for many years.",
+    hint: "2+ years as a Luau developer, experienced with backend and web development, data bases. I mainly work with Java.",
   },
   {
     icon: 'speed',
     topic: 'Delivery',
-    hint: 'Rapid implementation from concept to the first MVP, idea validation, and testing.',
+    hint: 'Rapid execution from concept to initial MVP, idea validation, and testing, all the way to a production release.',
   },
   {
     icon: 'payment',
     topic: 'Payment',
-    hint: 'I accept payment in cryptocurrency (which is the most convenient option) other options can be discussed on a case-by-case basis.',
+    hint: 'I accept payment in crypto, other options can be discussed on a case-by-case basis.',
   },
   {
     icon: 'rank',
