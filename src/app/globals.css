@@ -204,14 +204,17 @@ img {
     rotate: 180deg;
   }
 
-  .contact-link:is(:hover, :focus-visible) + .contact-arrow {
+  .contact-link:focus-visible + .contact-arrow,
+  [data-hovered-contact='discord'] [data-contact='discord'] .contact-arrow,
+  [data-hovered-contact='telegram'] [data-contact='telegram'] .contact-arrow,
+  [data-hovered-contact='twitter'] [data-contact='twitter'] .contact-arrow {
     opacity: 1;
   }
 
   .hero-cloud-text {
-    &:has([data-contact='discord'] .contact-link:is(:hover, :focus-visible)) .hero-cloud-text__overlay [data-contact='discord'] span,
-    &:has([data-contact='telegram'] .contact-link:is(:hover, :focus-visible)) .hero-cloud-text__overlay [data-contact='telegram'] span,
-    &:has([data-contact='twitter'] .contact-link:is(:hover, :focus-visible)) .hero-cloud-text__overlay [data-contact='twitter'] span {
+    &:has([data-contact='discord'] .contact-link:focus-visible) .hero-cloud-text__overlay [data-contact='discord'] .contact-arrow,
+    &:has([data-contact='telegram'] .contact-link:focus-visible) .hero-cloud-text__overlay [data-contact='telegram'] .contact-arrow,
+    &:has([data-contact='twitter'] .contact-link:focus-visible) .hero-cloud-text__overlay [data-contact='twitter'] .contact-arrow {
       opacity: 1;
     }
   }
