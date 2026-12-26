@@ -379,7 +379,6 @@ export const CloudShader = ({
     let frame = 0;
     let running = true;
     let visible = true;
-    let skyReady = false;
     let start: number | undefined;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -425,18 +424,11 @@ export const CloudShader = ({
           mask.ready = true;
         }
       }
-      if (!skyReady) {
+      if (start === undefined) {
+        start = now;
         hero?.classList.add('is-sky-ready');
-        skyReady = true;
-
-        // Reuse the first sky and mask textures while CSS reveals the hero.
-        const animations = canvas.closest('.hero__sky')?.getAnimations() ?? [];
-        void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
-          start = performance.now();
-          if (!reduceMotion.matches) requestDraw();
-        });
       }
-      if (start !== undefined && !reduceMotion.matches) requestDraw();
+      if (!reduceMotion.matches) requestDraw();
     };
 
     const resizeObserver = new ResizeObserver(resize);
