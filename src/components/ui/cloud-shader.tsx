@@ -380,7 +380,12 @@ export const CloudShader = ({
     let running = true;
     let visible = true;
     let skyReady = false;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let start: number | undefined;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const requestDraw = () => {
+      if (running && visible && !frame) frame = requestAnimationFrame(draw);
+    };
 
     const resize = () => {
       const bounds = canvas.getBoundingClientRect();
@@ -397,20 +402,15 @@ export const CloudShader = ({
           region.height / bounds.height,
         ]);
       }
+      requestDraw();
     };
 
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(canvas);
-    for (const { group } of masks) resizeObserver.observe(group);
-    resize();
-
-    const start = performance.now();
     const draw = (now: number) => {
       frame = 0;
       if (!running || !visible) return;
 
       const p = paramsRef.current;
-      const elapsed = reduceMotion ? 0 : ((now - start) / 1000) * p.speed;
+      const elapsed = start === undefined || reduceMotion.matches ? 0 : ((now - start) / 1000) * p.speed;
       const cloud = parseHex(p.cloudColor);
       const skyTop = parseHex(p.skyTopColor);
       const skyBottom = parseHex(p.skyBottomColor);
@@ -428,22 +428,33 @@ export const CloudShader = ({
       if (!skyReady) {
         hero?.classList.add('is-sky-ready');
         skyReady = true;
+
+        // Reuse the first sky and mask textures while CSS reveals the hero.
+        const animations = canvas.closest('.hero__sky')?.getAnimations() ?? [];
+        void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+          start = performance.now();
+          if (!reduceMotion.matches) requestDraw();
+        });
       }
-      frame = requestAnimationFrame(draw);
+      if (start !== undefined && !reduceMotion.matches) requestDraw();
     };
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+    for (const { group } of masks) resizeObserver.observe(group);
+    reduceMotion.addEventListener('change', requestDraw);
 
     // Stop rendering while the canvas is off screen.
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible && !frame) frame = requestAnimationFrame(draw);
+      requestDraw();
     });
     visibilityObserver.observe(canvas);
-
-    frame = requestAnimationFrame(draw);
 
     return () => {
       running = false;
       cancelAnimationFrame(frame);
+      reduceMotion.removeEventListener('change', requestDraw);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       disableMasks();
