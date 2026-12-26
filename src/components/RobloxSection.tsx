@@ -1,5 +1,4 @@
 import { ArtSlot } from '@/components/ui/art-slot';
-import { RevealText } from '@/components/ui/reveal-text';
 import { SectionIcons } from '@/components/ui/section-icons';
 
 const robloxIcons = [
@@ -14,20 +13,19 @@ export function RobloxSection() {
         id="games"
         className="showcase framed-section roblox-showcase"
         aria-labelledby="games-title"
-        data-reveal
       >
         <div className="showcase-copy">
           <SectionIcons icons={robloxIcons} unoptimized />
 
-          <RevealText as="h2" id="games-title" className="display-type text-balance" delay={0.15}>
+          <h2 id="games-title" className="display-type text-balance">
             Roblox development
-          </RevealText>
+          </h2>
 
-          <RevealText className="paragraph-copy" delay={0.25}>
+          <p className="paragraph-copy">
            I develop stable systems and modules, complete with error handling 
            mechanisms and comprehensive documentation. I also design and implement 
            dynamic user interfaces. I have experience working with Blender character animation.
-          </RevealText>
+          </p>
         </div>
 
         <ArtSlot

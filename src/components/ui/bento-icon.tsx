@@ -30,18 +30,8 @@ export function BentoIcon({ name }: { name: BentoIconName }) {
   const handleReady = () => {
     const lottie = lottieRef.current;
     if (!lottie) return;
-    if (marker) {
-      // Seek past the blank entrance frame before playback starts.
-      lottie.seek({ marker });
-      if (reduceMotion.current) return;
-      lottie.playSegments({ marker });
-      return;
-    }
-    if (reduceMotion.current) {
-      lottie.seek({ percent: 50 });
-      return;
-    }
-    lottie.play();
+    if (marker) lottie.seek({ marker });
+    else lottie.seek({ percent: 50 });
   };
 
   const play = () => {

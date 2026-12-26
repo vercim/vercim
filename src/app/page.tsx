@@ -7,7 +7,6 @@ import { RobloxSection } from '@/components/RobloxSection';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { PointerParallax } from '@/components/ui/pointer-parallax';
-import { ScrollReveal } from '@/components/ui/scroll-reveal';
 
 export default function Home() {
   return (
@@ -22,7 +21,6 @@ export default function Home() {
         <BentoSection />
       </main>
       <SiteFooter />
-      <ScrollReveal />
       <PointerParallax />
     </>
   );

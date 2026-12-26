@@ -338,12 +338,8 @@ export const CloudShader = ({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const hero = canvas.closest('.hero-card');
     const sky = createRenderer(canvas.getContext('webgl', webGLAttributes), 'sky');
-    if (!sky) {
-      hero?.classList.add('is-sky-ready');
-      return;
-    }
+    if (!sky) return;
 
     // WebKit can bypass SVG filters on composited WebGL layers.
     const cssCanvasDocument = document as CSSCanvasDocument;
@@ -365,7 +361,6 @@ export const CloudShader = ({
       return [{ surface, group, renderer, available: true, ready: false }];
     });
     const disableMasks = (event?: Event) => {
-      if (event?.currentTarget === canvas) hero?.classList.add('is-sky-ready');
       for (const mask of masks) {
         if (event && event.currentTarget !== canvas && event.currentTarget !== mask.renderer.canvas) continue;
         mask.available = false;
@@ -409,7 +404,8 @@ export const CloudShader = ({
       if (!running || !visible) return;
 
       const p = paramsRef.current;
-      const elapsed = start === undefined || reduceMotion.matches ? 0 : ((now - start) / 1000) * p.speed;
+      start ??= now;
+      const elapsed = reduceMotion.matches ? 0 : ((now - start) / 1000) * p.speed;
       const cloud = parseHex(p.cloudColor);
       const skyTop = parseHex(p.skyTopColor);
       const skyBottom = parseHex(p.skyBottomColor);
@@ -423,10 +419,6 @@ export const CloudShader = ({
           mask.group.setAttribute('data-cloud-mask-ready', maskMode);
           mask.ready = true;
         }
-      }
-      if (start === undefined) {
-        start = now;
-        hero?.classList.add('is-sky-ready');
       }
       if (!reduceMotion.matches) requestDraw();
     };

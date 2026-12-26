@@ -17,7 +17,7 @@ export function ArtSlot({ src, alt, sizes, width, height, parallax }: ArtSlotPro
   const [missing, setMissing] = useState(false);
 
   return (
-    <div className="showcase-art reveal__fade">
+    <div className="showcase-art">
       {missing ? null : (
         <Image
           className="art-slot__parallax h-auto w-full object-cover object-top"

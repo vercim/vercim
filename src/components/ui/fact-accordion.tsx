@@ -25,7 +25,7 @@ const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
 
 export function FactAccordion() {
   return (
-    <fieldset className="bento-facts reveal__fade">
+    <fieldset className="bento-facts">
       <legend className="sr-only">Facts about working with me</legend>
       {facts.map(({ icon, topic, hint }, index) => (
         <div key={icon} className="bento-fact" data-bento-card>

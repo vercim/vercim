@@ -104,65 +104,6 @@ img {
   user-select: none;
 }
 
-/* ─── Reveal animation ──────────────────────────────────── */
-@keyframes hero-sky-in {
-  from { opacity: 0; }
-}
-
-@keyframes reveal-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 0.65em, 0);
-  }
-}
-
-@property --reveal-progress {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 1;
-}
-
-@keyframes reveal-progress {
-  from { --reveal-progress: 0; }
-}
-
-@keyframes reveal-fade {
-  from {
-    opacity: 0;
-    transform: translateY(2.5rem);
-  }
-}
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .hero-card:not(.is-sky-ready) :is(.hero__sky, .reveal-text),
-  [data-reveal]:not(.is-visible) :is(.reveal-text, .reveal__fade) {
-    opacity: 0;
-  }
-
-  .hero-card.is-sky-ready .hero__sky {
-    animation: hero-sky-in 1.4s ease backwards;
-  }
-
-  .hero-card.is-sky-ready .reveal-text,
-  [data-reveal].is-visible .reveal-text {
-    animation: reveal-rise 0.65s cubic-bezier(0.25, 0.5, 0.4, 1) var(--reveal-delay, 0s) backwards;
-  }
-
-  /* Avoid WebKit's threaded transform and opacity animation path (bug 336169). */
-  @supports (mask-image: -webkit-canvas(clouds)) {
-    .hero-card.is-sky-ready .reveal-text,
-    [data-reveal].is-visible .reveal-text {
-      animation-name: reveal-progress;
-      opacity: var(--reveal-progress);
-      transform: translate3d(0, calc((1 - var(--reveal-progress)) * 0.65em), 0);
-    }
-  }
-
-  [data-reveal].is-visible .reveal__fade {
-    animation: reveal-fade 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s) backwards;
-  }
-}
-
 @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
   .art-slot__parallax {
     translate: calc(var(--pointer-x, 0) * var(--parallax-x)) var(--parallax-translate-y);
