@@ -89,8 +89,10 @@ html[data-near-page-end] {
     text-shadow: none;
   }
 
-  /* WebKit paints selection across the margins of framed sections. */
+  /* WebKit also paints selection in gaps around nested blocks. */
   main > .flow-root::selection,
+  .bento-facts::selection,
+  .bento-facts div::selection,
   header > svg::selection {
     background-color: transparent;
   }
