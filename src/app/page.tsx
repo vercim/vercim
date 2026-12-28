@@ -7,18 +7,22 @@ import { RobloxSection } from '@/components/RobloxSection';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { PointerParallax } from '@/components/ui/pointer-parallax';
+import { modAccounts } from '@/data/social';
+import { fetchModsOverview } from '@/lib/mods';
 
-export default function Home() {
+export default async function Home() {
+  const { projects, totalDownloads } = await fetchModsOverview(modAccounts);
+
   return (
     <>
       <SiteHeader />
       <main>
         <div className="flow-root bg-frame">
           <HeroSection />
-          <MinecraftSection />
+          <MinecraftSection projects={projects} />
         </div>
         <RobloxSection />
-        <BentoSection />
+        <BentoSection totalDownloads={totalDownloads} />
       </main>
       <SiteFooter />
       <PointerParallax />
