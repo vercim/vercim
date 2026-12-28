@@ -30,7 +30,7 @@ export function MinecraftSection({ projects }: { projects: ModProject[] }) {
         </p>
 
         <div className="minecraft-projects">
-          <ProjectSlot className="desktop:mt-[22%]" />
+          <ProjectSlot className="lg:mt-[22%]" />
           <ProjectSlot />
         </div>
       </div>
