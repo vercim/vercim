@@ -2,11 +2,9 @@ import { ArtSlot } from '@/components/ui/art-slot';
 import { ProjectShowcase, ProjectSlot } from '@/components/ui/project-slot';
 import { SectionIcons } from '@/components/ui/section-icons';
 import gameplay from '@/data/gameplay.json';
-import { modAccounts } from '@/data/social';
-import { fetchModsOverview } from '@/lib/mods';
+import type { ModProject } from '@/lib/mods';
 
-export async function MinecraftSection() {
-  const { projects } = await fetchModsOverview(modAccounts);
+export function MinecraftSection({ projects }: { projects: ModProject[] }) {
   const icons = projects.flatMap(({ title, iconUrl, link }) => (
     iconUrl ? [{ title, iconUrl, link }] : []
   ));

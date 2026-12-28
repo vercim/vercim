@@ -1,6 +1,14 @@
 import { FactAccordion } from '@/components/ui/fact-accordion';
 
-export function BentoSection() {
+export function BentoSection({ totalDownloads }: { totalDownloads: number | null }) {
+  const milestoneSize = 10_000;
+  const milestone = Math.floor((totalDownloads ?? 100_000) / milestoneSize) * milestoneSize;
+  const qualifier = totalDownloads === milestone ? 'at least' : 'over';
+  const certification = 'I have verified developer status in the Roblox Community';
+  const certificationHint = milestone > 0
+    ? `${certification} and ${qualifier} ${milestone.toLocaleString('en-US')} downloads of my minecraft mods.`
+    : `${certification}.`;
+
   return (
     <section
       id="about"
@@ -17,7 +25,7 @@ export function BentoSection() {
             me that might help you get to know me better and make a decision :)
           </p>
         </div>
-        <FactAccordion />
+        <FactAccordion certificationHint={certificationHint} />
       </div>
     </section>
   );

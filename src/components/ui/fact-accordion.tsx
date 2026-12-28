@@ -20,16 +20,12 @@ const facts: { icon: BentoIconName; topic: string; hint: string }[] = [
     topic: 'Payment',
     hint: 'I accept payment in crypto, other options can be discussed on a case-by-case basis.',
   },
-  {
-    icon: 'rank',
-    topic: 'Certification',
-    hint: 'I have verified developer status in the Roblox Community and over 100,000 downloads of my minecraft mods.',
-  },
 ];
 
-export function FactAccordion() {
+export function FactAccordion({ certificationHint }: { certificationHint: string }) {
   const fieldsetRef = useRef<HTMLFieldSetElement>(null);
   const [opened, setOpened] = useState<BentoIconName | null>(null);
+  const allFacts = [...facts, { icon: 'rank' as const, topic: 'Certification', hint: certificationHint }];
 
   useEffect(() => {
     const fieldset = fieldsetRef.current;
@@ -73,7 +69,7 @@ export function FactAccordion() {
   return (
     <fieldset ref={fieldsetRef} className="bento-facts">
       <legend className="sr-only">Facts about working with me</legend>
-      {facts.map(({ icon, topic, hint }, index) => (
+      {allFacts.map(({ icon, topic, hint }, index) => (
         <div key={icon} className="bento-fact">
           <input
             id={`fact-${icon}`}
