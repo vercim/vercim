@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react';
-import { createSkeletonBox } from 'skullet';
 
 type ProjectShowcaseProps = ComponentPropsWithoutRef<'section'> & {
   clips: string[];
@@ -20,27 +19,12 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       next.hidden = true;
       return { element, current, next, visible: false, enabled: false };
     });
-    const pending = new Set<HTMLVideoElement>();
-
-    function showSkeleton(element: HTMLElement, loading: boolean) {
-      const skeleton = element.querySelector('.project-skeleton');
-      if (!loading) {
-        skeleton?.remove();
-      } else if (!skeleton) {
-        const box = createSkeletonBox({ width: '100%', height: '100%', radius: 'inherit' });
-        box.className = 'project-skeleton';
-        box.setAttribute('aria-hidden', 'true');
-        element.append(box);
-      }
-    }
-
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pool = new Set(clips);
     const assigned = new Map<HTMLVideoElement, string>();
     let remaining: string[] = [];
 
     function assign(video: HTMLVideoElement, src: string) {
-      pending.add(video);
       assigned.set(video, src);
       video.muted = true;
       video.src = src;
@@ -60,7 +44,6 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
 
     function release(video: HTMLVideoElement) {
       if (!assigned.delete(video)) return;
-      pending.delete(video);
       video.removeAttribute('src');
       video.load();
     }
@@ -96,10 +79,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
         if (current.ended && pool.size > active.length) fill(next);
       }
 
-      for (const { element, current, next, visible } of active) {
-        // Seeking can lower readyState again after the first frame was shown.
-        if (current.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) pending.delete(current);
-        showSkeleton(element, pending.has(current));
+      for (const { current, next, visible } of active) {
         if (!visible || document.hidden || motion.matches) {
           current.pause();
           continue;
@@ -139,7 +119,6 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
         if (!slot.enabled) {
           release(slot.current);
           release(slot.next);
-          showSkeleton(slot.element, false);
         }
       }
       syncPlayback();
@@ -163,8 +142,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       resize.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
       motion.removeEventListener('change', syncPlayback);
-      for (const { element, current, next } of slots) {
-        showSkeleton(element, false);
+      for (const { current, next } of slots) {
         for (const video of [current, next]) {
           video.removeEventListener('ended', syncPlayback);
           video.removeEventListener('loadeddata', syncPlayback);

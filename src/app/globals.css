@@ -241,16 +241,6 @@ img {
     background: transparent;
   }
 
-  .project-skeleton {
-    @apply pointer-events-none absolute inset-0;
-    --skullet-base: color-mix(in srgb, var(--c-ink) 10%, transparent);
-    --skullet-highlight: rgb(255 255 255 / 35%);
-  }
-
-  .roblox-showcase .project-skeleton {
-    --skullet-base: color-mix(in srgb, var(--c-roblox-accent) 82%, white);
-  }
-
   .project-slot > video {
     opacity: 0.25;
     border-radius: inherit;
