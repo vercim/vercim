@@ -11,6 +11,7 @@ export interface ModProject {
 
 export interface ModsOverview {
   projects: ModProject[];         // Most downloaded first.
+  totalDownloads: number | null;
 }
 
 // "Drag It!" and "Drag It" are the same project.
@@ -51,6 +52,9 @@ export async function fetchModsOverview(accounts: {
   const projects = [...byTitle.values()].sort((first, second) => second.downloads - first.downloads);
 
   return {
+    totalDownloads: results.every((result) => result.status === 'success')
+      ? projects.reduce((total, project) => total + project.downloads, 0)
+      : null,
     projects: await Promise.all(projects.map(async (project) => ({
       ...project,
       iconUrl: await staticModIcon(project.iconUrl),
