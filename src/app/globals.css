@@ -302,7 +302,7 @@ img {
     }
 
     .minecraft-showcase .project-slot {
-      @apply my-auto shrink-0 self-center;
+      @apply my-auto shrink-0 self-start;
     }
 
     .minecraft-showcase > .showcase-art {
