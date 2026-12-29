@@ -289,7 +289,7 @@ img {
 
   @variant desktop {
     .project-slot {
-      width: min(100vw / 3, 32rem);
+      width: min(100vw / 3, 25rem);
     }
 
     .minecraft-showcase {
