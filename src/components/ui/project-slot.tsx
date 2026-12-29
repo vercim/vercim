@@ -13,102 +13,143 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
     const root = section.current;
     if (!root || !clips.length) return;
 
-    const videos = Array.from(root.querySelectorAll<HTMLVideoElement>('.project-slot video'));
+    const slots = Array.from(root.querySelectorAll<HTMLElement>('.project-slot'), element => {
+      const [current, next] = element.querySelectorAll('video');
+      current.hidden = false;
+      next.hidden = true;
+      return { element, current, next, visible: false, enabled: false };
+    });
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pool = new Set(clips);
-    const current = new Map<HTMLVideoElement, string>();
-    const visible = new Set<HTMLVideoElement>();
+    const assigned = new Map<HTMLVideoElement, string>();
     let remaining: string[] = [];
 
-    function syncPlayback() {
-      for (const video of current.keys()) {
-        if (!visible.has(video) || document.hidden || motion.matches) {
-          video.pause();
-        } else if (video.paused && !video.ended) {
-          video.play().catch(() => {
-            // Browsers may block autoplay or interrupt playback on a source change.
-          });
-        }
-      }
-    }
-
     function assign(video: HTMLVideoElement, src: string) {
-      current.set(video, src);
+      assigned.set(video, src);
       video.muted = true;
       video.src = src;
     }
 
-    function advance(video: HTMLVideoElement) {
+    function fill(video: HTMLVideoElement) {
+      if (assigned.has(video)) return;
       if (!remaining.length) {
-        remaining = [...pool].filter(src => ![...current.values()].includes(src));
+        const reserved = new Set(assigned.values());
+        remaining = [...pool].filter(src => !reserved.has(src));
       }
       if (remaining.length) {
         const index = Math.floor(Math.random() * remaining.length);
         assign(video, remaining.splice(index, 1)[0]);
-      } else if (current.size === 1 && video.ended) {
-        video.currentTime = 0;
-      } else if (current.size === 2 && videos.every(slot => slot.ended)) {
-        const [first, second] = current.values();
-        const [left, right] = current.keys();
-        assign(left, second);
-        assign(right, first);
       }
     }
 
-    function onEnded(event: Event) {
-      const video = event.currentTarget as HTMLVideoElement;
-      if (!current.has(video) || !video.ended) return;
-      advance(video);
-      syncPlayback();
+    function release(video: HTMLVideoElement) {
+      if (!assigned.delete(video)) return;
+      video.removeAttribute('src');
+      video.load();
+    }
+
+    function syncPlayback() {
+      const active = slots.filter(slot => slot.enabled);
+      for (const slot of active) {
+        if (assigned.has(slot.next) && (slot.current.ended || !assigned.has(slot.current))) {
+          // Keep the last frame visible until the buffered player can take over.
+          if (slot.next.readyState < HTMLMediaElement.HAVE_CURRENT_DATA &&
+              slot.next.networkState === HTMLMediaElement.NETWORK_LOADING) continue;
+          release(slot.current);
+          slot.current.hidden = true;
+          slot.next.hidden = false;
+          [slot.current, slot.next] = [slot.next, slot.current];
+        }
+        fill(slot.current);
+      }
+
+      // With only two clips, wait for both players before exchanging sources.
+      if (pool.size === 2 && active.length === 2 && active.every(slot => slot.current.ended)) {
+        const [left, right] = active.map(slot => slot.current);
+        const first = assigned.get(left);
+        const second = assigned.get(right);
+        if (first && second) {
+          assign(left, second);
+          assign(right, first);
+        }
+      }
+
+      // Give a waiting player first choice when there are fewer spare clips than cards.
+      for (const { current, next } of active) {
+        if (current.ended && pool.size > active.length) fill(next);
+      }
+
+      for (const { current, next, visible } of active) {
+        if (!visible || document.hidden || motion.matches) {
+          current.pause();
+          continue;
+        }
+        if (!assigned.has(current)) continue;
+        if (current.ended && pool.size === 1) current.currentTime = 0;
+        if (current.paused && !current.ended) {
+          current.play().catch(() => {
+            // Browsers may block autoplay or interrupt playback on a source change.
+          });
+        }
+        if (!current.paused) fill(next);
+      }
     }
 
     function onError(event: Event) {
       const video = event.currentTarget as HTMLVideoElement;
-      const failed = current.get(video);
-      if (!failed) return;
+      const failed = assigned.get(video);
+      if (!failed || !video.error) return;
       pool.delete(failed);
-      current.delete(video);
-      video.removeAttribute('src');
-      video.load();
-      if (visible.has(video)) advance(video);
-      if (current.size === 1) {
-        for (const slot of current.keys()) {
-          if (slot.ended) advance(slot);
-        }
-      }
+      release(video);
       syncPlayback();
     }
 
-    for (const video of videos) {
-      video.addEventListener('ended', onEnded);
-      video.addEventListener('error', onError);
-    }
-
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) {
-          visible.add(video);
-          if (!current.has(video) && current.size < pool.size) advance(video);
-        } else {
-          visible.delete(video);
+      for (const slot of slots) {
+        const entry = entries.find(entry => entry.target === slot.element);
+        if (entry) slot.visible = entry.isIntersecting;
+      }
+      syncPlayback();
+    });
+
+    // Start loading before scrolling, skipping cards hidden by the mobile layout.
+    const resize = new ResizeObserver(() => {
+      for (const slot of slots) {
+        slot.enabled = slot.element.offsetWidth > 0;
+        if (!slot.enabled) {
+          release(slot.current);
+          release(slot.next);
         }
       }
       syncPlayback();
     });
-    for (const video of videos) observer.observe(video);
+
+    for (const { element, current, next } of slots) {
+      observer.observe(element);
+      resize.observe(element);
+      for (const video of [current, next]) {
+        video.addEventListener('ended', syncPlayback);
+        video.addEventListener('loadeddata', syncPlayback);
+        video.addEventListener('suspend', syncPlayback);
+        video.addEventListener('error', onError);
+      }
+    }
     document.addEventListener('visibilitychange', syncPlayback);
     motion.addEventListener('change', syncPlayback);
 
     return () => {
       observer.disconnect();
+      resize.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
       motion.removeEventListener('change', syncPlayback);
-      for (const video of videos) {
-        video.removeEventListener('ended', onEnded);
-        video.removeEventListener('error', onError);
-        video.removeAttribute('src');
-        video.load();
+      for (const { current, next } of slots) {
+        for (const video of [current, next]) {
+          video.removeEventListener('ended', syncPlayback);
+          video.removeEventListener('loadeddata', syncPlayback);
+          video.removeEventListener('suspend', syncPlayback);
+          video.removeEventListener('error', onError);
+          release(video);
+        }
       }
     };
   }, [clips]);
@@ -116,14 +157,14 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
   return <section ref={section} {...props} />;
 }
 
-export function ProjectSlot({ className = '' }: { className?: string }) {
+export function ProjectSlot() {
   const [focused, setFocused] = useState(false);
   const pointerType = useRef<string>(null);
 
   return (
     <button
       type="button"
-      className={`project-slot ${className}`}
+      className="project-slot"
       aria-label="Highlight gameplay"
       aria-pressed={focused}
       onPointerDown={event => {
@@ -135,7 +176,8 @@ export function ProjectSlot({ className = '' }: { className?: string }) {
       }}
       onBlur={() => setFocused(false)}
     >
-      <video className="pointer-events-none size-full object-cover" draggable={false} muted playsInline preload="metadata" />
+      <video className="pointer-events-none size-full object-cover" draggable={false} muted playsInline preload="auto" />
+      <video className="pointer-events-none size-full object-cover" draggable={false} muted playsInline preload="auto" hidden />
     </button>
   );
 }
