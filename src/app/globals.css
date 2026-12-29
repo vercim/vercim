@@ -225,12 +225,16 @@ img {
     width: min(100%, 44svh);
   }
 
+  .minecraft-showcase .paragraph-copy {
+    @apply max-w-xl;
+  }
+
   .roblox-showcase {
     @apply bg-roblox-accent pt-12 text-on-dark desktop:pt-8 xl:pt-10;
   }
 
   .project-slot {
-    @apply relative isolate aspect-3/2 w-full overflow-hidden rounded-(--frame-radius) bg-ink/10;
+    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
@@ -284,6 +288,10 @@ img {
   }
 
   @variant desktop {
+    .project-slot {
+      width: min(100vw / 3, 32rem);
+    }
+
     .minecraft-showcase {
       grid-template-columns: minmax(0, 1fr) min(60svh, 34vw);
       grid-template-rows: 1fr;
@@ -291,16 +299,10 @@ img {
 
     .minecraft-showcase > .showcase-copy {
       @apply mt-16 self-stretch justify-self-center xl:mt-20;
-      max-width: min(50vw, 48rem);
     }
 
     .minecraft-showcase .project-slot {
-      @apply mt-auto mb-10 shrink-0;
-      max-width: min(40vw, 40rem);
-    }
-
-    .minecraft-showcase .paragraph-copy {
-      @apply max-w-xl;
+      @apply mt-auto mb-10 shrink-0 self-center;
     }
 
     .minecraft-showcase > .showcase-art {
@@ -316,7 +318,7 @@ img {
     }
 
     .roblox-content > .project-slot {
-      @apply my-auto w-[28vw] max-w-md self-end;
+      @apply my-auto -me-6 self-end xl:-me-10;
     }
 
     .roblox-visuals {
@@ -324,7 +326,7 @@ img {
     }
 
     .roblox-visuals > .project-slot {
-      @apply ms-4 my-auto w-7/10 max-w-xl;
+      @apply ms-4 my-auto;
     }
 
     .roblox-visuals .showcase-art {
@@ -333,6 +335,10 @@ img {
   }
 
   @variant max-desktop {
+    .showcase {
+      @apply justify-items-center;
+    }
+
     .roblox-visuals > .project-slot {
       display: none;
     }
