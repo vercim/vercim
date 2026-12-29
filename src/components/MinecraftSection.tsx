@@ -13,7 +13,7 @@ export function MinecraftSection({ projects }: { projects: ModProject[] }) {
     <ProjectShowcase
       clips={gameplay.minecraft}
       id="mods"
-      className="showcase minecraft-showcase page-gutters overflow-hidden max-desktop:gap-12"
+      className="showcase minecraft-showcase page-gutters overflow-clip max-desktop:gap-12"
       aria-labelledby="mods-title"
     >
       <div className="showcase-copy text-black">
@@ -29,10 +29,7 @@ export function MinecraftSection({ projects }: { projects: ModProject[] }) {
           also provide full documentation, which makes it easier to release future updates.
         </p>
 
-        <div className="minecraft-projects">
-          <ProjectSlot className="lg:mt-[22%]" />
-          <ProjectSlot />
-        </div>
+        <ProjectSlot />
       </div>
 
       <ArtSlot

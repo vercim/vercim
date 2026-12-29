@@ -157,14 +157,14 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
   return <section ref={section} {...props} />;
 }
 
-export function ProjectSlot({ className = '' }: { className?: string }) {
+export function ProjectSlot() {
   const [focused, setFocused] = useState(false);
   const pointerType = useRef<string>(null);
 
   return (
     <button
       type="button"
-      className={`project-slot ${className}`}
+      className="project-slot"
       aria-label="Highlight gameplay"
       aria-pressed={focused}
       onPointerDown={event => {

@@ -209,9 +209,8 @@ img {
   }
 
   .showcase {
-    @apply relative grid min-h-svh gap-8 pt-6;
+    @apply relative grid min-h-svh gap-8 pt-6 desktop:min-h-[min(100svh,75vw)] desktop:gap-12 xl:gap-16;
     grid-template-rows: auto 1fr;
-    --clip-gap: --spacing(6);
   }
 
   .showcase-copy {
@@ -227,7 +226,7 @@ img {
   }
 
   .roblox-showcase {
-    @apply bg-roblox-accent pt-12 text-on-dark desktop:pt-16 xl:pt-20;
+    @apply bg-roblox-accent pt-12 text-on-dark desktop:pt-8 xl:pt-10;
   }
 
   .project-slot {
@@ -276,11 +275,6 @@ img {
     }
   }
 
-  .minecraft-projects {
-    @apply grid items-start lg:grid-cols-2 desktop:mt-4 desktop:pb-12;
-    gap: var(--clip-gap);
-  }
-
   .roblox-showcase .project-slot:not(:has(> video[src])) {
     background: color-mix(in srgb, var(--c-roblox-accent) 82%, white);
   }
@@ -290,26 +284,18 @@ img {
   }
 
   @variant desktop {
-    .showcase {
-      @apply @container;
-      --minecraft-art: min(60svh, 34vw);
-      --column-gap: --spacing(12);
-      --projects-width: min(50vw, 110rem, 100cqi - var(--minecraft-art) - var(--column-gap));
-      column-gap: var(--column-gap);
-
-      @variant xl {
-        --column-gap: --spacing(16);
-      }
-    }
-
     .minecraft-showcase {
-      grid-template-columns: minmax(0, 1fr) var(--minecraft-art);
+      grid-template-columns: minmax(0, 1fr) min(60svh, 34vw);
       grid-template-rows: 1fr;
     }
 
     .minecraft-showcase > .showcase-copy {
-      @apply mt-16 justify-self-center xl:mt-20;
-      max-width: var(--projects-width);
+      @apply mt-16 self-stretch justify-self-center xl:mt-20;
+      max-width: min(50vw, 48rem);
+    }
+
+    .minecraft-showcase .project-slot {
+      @apply mt-auto -mb-[14%] shrink-0;
     }
 
     .minecraft-showcase .paragraph-copy {
@@ -322,41 +308,30 @@ img {
 
     .roblox-showcase {
       @apply grid-cols-2 grid-rows-1 gap-8 xl:gap-16;
-      --clip-width: 32vw;
-
-      @variant lg {
-        --clip-width: calc((var(--projects-width) - var(--clip-gap)) / 2);
-      }
     }
 
     .roblox-content {
-      @apply col-start-2 row-start-1 flex w-full flex-col gap-10 justify-self-center pb-12;
-      max-width: max(36rem, var(--clip-width));
-    }
-
-    .roblox-showcase .project-slot {
-      max-width: var(--clip-width);
+      @apply col-start-2 row-start-1 flex w-full max-w-xl flex-col gap-8 justify-self-center pt-8 pb-12 xl:pt-10;
     }
 
     .roblox-content > .project-slot {
-      @apply my-auto self-end;
+      @apply my-auto w-[25vw] max-w-sm self-end;
     }
 
     .roblox-visuals {
-      @apply col-start-1 row-start-1 flex min-w-0 flex-col gap-10;
+      @apply col-start-1 row-start-1 flex w-[50vw] flex-col gap-8 justify-self-center;
     }
 
     .roblox-visuals > .project-slot {
-      @apply my-auto self-center;
+      @apply ms-4 my-auto w-7/10 max-w-xl;
     }
 
     .roblox-visuals .showcase-art {
-      @apply w-[50vw] self-center max-lg:me-8;
+      @apply w-full self-center max-lg:me-8;
     }
   }
 
   @variant max-desktop {
-    .minecraft-projects > .project-slot:last-child,
     .roblox-visuals > .project-slot {
       display: none;
     }
