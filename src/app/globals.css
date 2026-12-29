@@ -295,7 +295,8 @@ img {
     }
 
     .minecraft-showcase .project-slot {
-      @apply mt-auto -mb-[14%] shrink-0;
+      @apply mt-auto mb-10 shrink-0;
+      max-width: min(40vw, 40rem);
     }
 
     .minecraft-showcase .paragraph-copy {
@@ -315,7 +316,7 @@ img {
     }
 
     .roblox-content > .project-slot {
-      @apply my-auto w-[25vw] max-w-sm self-end;
+      @apply my-auto w-[28vw] max-w-md self-end;
     }
 
     .roblox-visuals {
