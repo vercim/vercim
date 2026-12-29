@@ -298,11 +298,11 @@ img {
     }
 
     .minecraft-showcase > .showcase-copy {
-      @apply mt-16 self-stretch justify-self-center xl:mt-20;
+      @apply mt-16 self-stretch justify-self-center pb-6 xl:mt-20;
     }
 
     .minecraft-showcase .project-slot {
-      @apply mt-auto mb-10 shrink-0 self-center;
+      @apply my-auto shrink-0 self-center;
     }
 
     .minecraft-showcase > .showcase-art {
