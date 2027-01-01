@@ -18,7 +18,7 @@
   --c-sky-bottom: #8cbfe8;
 
   --frame-pad: 0.5rem;
-  --card-border-width: 1px;
+  --card-border-width: 2px;
   --frame-radius: var(--radius-2xl);
   --inset-start: 1.5rem;
   --inset-end: 1.5rem;
