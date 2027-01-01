@@ -338,6 +338,11 @@ img {
 
   .project-slot > video[data-ready] {
     opacity: 0.3;
+    filter: blur(4px);
+  }
+
+  .project-slot:focus-visible > video[data-ready] {
+    filter: none;
   }
 
   .project-slot[aria-pressed="true"] {
@@ -345,6 +350,7 @@ img {
 
     > video[data-ready] {
       opacity: 1;
+      filter: none;
     }
   }
 
@@ -355,12 +361,14 @@ img {
 
       > video[data-ready] {
         opacity: 1;
+        filter: none;
       }
     }
   }
 
   .project-slot[data-playing] > video[data-ready] {
     opacity: 1;
+    filter: none;
   }
 
   .project-playback {
@@ -388,7 +396,7 @@ img {
     }
 
     .project-slot > video {
-      transition: opacity 250ms ease;
+      transition: opacity 250ms ease, filter 250ms ease;
     }
   }
 
