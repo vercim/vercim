@@ -49,7 +49,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
             className: 'contact-link',
             onPointerEnter: (event: React.PointerEvent) => {
               if (event.pointerType !== 'touch' && !active && !flight) {
-                if (event.pointerType === 'mouse' && !event.buttons) playHoverSound('select');
+                if (event.pointerType === 'mouse' && !event.buttons) playHoverSound();
                 if (getMotionEnabled()) setFlight(platform, true);
               }
             },

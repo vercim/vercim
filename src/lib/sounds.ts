@@ -172,15 +172,16 @@ function startVoice(audio: AudioContext, cue: Sound, buffer: AudioBuffer) {
   }
 }
 
-export function playHoverSound(cue: 'select' | 'tap') {
+export function playHoverSound() {
+  const cue = 'select';
   const started = performance.now();
-  if (cue === 'select' && started - lastSelect < selectInterval) return;
+  if (started - lastSelect < selectInterval) return;
   const fresh = !context || context.state === 'closed';
   const audio = getAudioContext();
   if (!audio) return;
   const hover = ++hoverVersion;
   const play = (buffer: AudioBuffer) => {
-    if (cue === 'select') lastSelect = performance.now();
+    lastSelect = performance.now();
     startVoice(audio, cue, buffer);
   };
   const buffer = buffers.get(cue);
