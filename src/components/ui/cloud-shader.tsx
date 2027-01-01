@@ -372,18 +372,20 @@ export const CloudShader = ({
     canvas.addEventListener('webglcontextlost', disableMasks);
 
     let frame = 0;
+    let resizeTimer: number | undefined;
+    let needsResize = true;
     let running = true;
     let visible = true;
     let start: number | undefined;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const requestDraw = () => {
-      if (running && visible && !frame) frame = requestAnimationFrame(draw);
+      if (running && visible && resizeTimer === undefined && !frame) frame = requestAnimationFrame(draw);
     };
 
     const resize = () => {
       const bounds = canvas.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
+      if (!bounds.width || !bounds.height) return false;
       sky.resize(bounds.width, bounds.height);
       sky.setScene(canvas.width, canvas.height, [0, 0, 1, 1]);
       for (const { surface, renderer } of masks) {
@@ -396,12 +398,32 @@ export const CloudShader = ({
           region.height / bounds.height,
         ]);
       }
-      requestDraw();
+      return true;
+    };
+
+    const scheduleResize = () => {
+      if (start === undefined) {
+        requestDraw();
+        return;
+      }
+
+      // Keep the last frame visible until the layout settles.
+      cancelAnimationFrame(frame);
+      frame = 0;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = undefined;
+        needsResize = true;
+        requestDraw();
+      }, 120);
     };
 
     const draw = (now: number) => {
       frame = 0;
       if (!running || !visible) return;
+
+      if (needsResize && !resize()) return;
+      needsResize = false;
 
       const p = paramsRef.current;
       start ??= now;
@@ -423,7 +445,7 @@ export const CloudShader = ({
       if (!reduceMotion.matches) requestDraw();
     };
 
-    const resizeObserver = new ResizeObserver(resize);
+    const resizeObserver = new ResizeObserver(scheduleResize);
     resizeObserver.observe(canvas);
     for (const { group } of masks) resizeObserver.observe(group);
     reduceMotion.addEventListener('change', requestDraw);
@@ -437,6 +459,7 @@ export const CloudShader = ({
 
     return () => {
       running = false;
+      window.clearTimeout(resizeTimer);
       cancelAnimationFrame(frame);
       reduceMotion.removeEventListener('change', requestDraw);
       resizeObserver.disconnect();
