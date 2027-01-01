@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 
 import { HeroCloudText } from '@/components/ui/hero-cloud-text';
 import type { contacts } from '@/data/social';
+import { playHover } from '@/lib/sounds';
 
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
   const [flights, setFlights] = useState<Record<string, boolean>>({});
@@ -44,6 +45,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
             className: 'contact-link',
             onPointerEnter: (event: React.PointerEvent) => {
               if (event.pointerType !== 'touch' && !active && !flight) {
+                if (event.pointerType === 'mouse' && !event.buttons) playHover();
                 setFlight(platform, true);
               }
             },

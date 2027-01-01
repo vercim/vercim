@@ -1,5 +1,7 @@
-import { bind, play, setTheme, unlock } from '@anaarsonist/ruido';
+import { bind, setTheme, unlock } from '@anaarsonist/ruido';
 import { plastic } from '@anaarsonist/ruido/themes/plastic';
+
+import { playHover } from '@/lib/sounds';
 
 setTheme(plastic);
 bind();
@@ -18,22 +20,9 @@ for (const event of ['pointerdown', 'keydown', 'touchend']) {
   });
 }
 
-let hovered: Element | null = null;
-let lastHover = -Infinity;
-
-// Layout shifts can fire pointerover even when the mouse is stationary.
-document.addEventListener('pointermove', (event) => {
-  if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
-
-  const control = event.target.closest('[data-ruido], button:enabled');
-  if (control === hovered) return;
-  hovered = control;
-  if (!control || event.buttons || event.timeStamp - lastHover < 60) return;
-
-  lastHover = event.timeStamp;
-  play('select', { emphasis: 'subtle', volume: 0.35, pitch: 3 });
-});
-
-document.documentElement.addEventListener('pointerleave', () => {
-  hovered = null;
-});
+document.addEventListener('pointerenter', (event) => {
+  if (event.pointerType !== 'mouse' || event.buttons) return;
+  if (event.target instanceof Element && event.target.matches('.minecraft-showcase .section-icons > li')) {
+    playHover();
+  }
+}, true);

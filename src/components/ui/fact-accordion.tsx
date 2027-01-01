@@ -1,5 +1,6 @@
 'use client';
 
+import { play } from '@anaarsonist/ruido';
 import { useEffect, useRef, useState } from 'react';
 
 import { BentoIcon, type BentoIconName } from '@/components/ui/bento-icon';
@@ -74,12 +75,15 @@ export function FactAccordion({ certificationHint }: { certificationHint: string
           <input
             id={`fact-${icon}`}
             type="radio"
-            data-ruido="select"
             name="about-fact"
             className="absolute inset-0 z-10 size-full cursor-pointer opacity-0 checked:pointer-events-none"
             aria-describedby={`hint-${icon}`}
             defaultChecked={index === 0}
-            onChange={() => setOpened(icon)}
+            onChange={() => {
+              play('close', { volume: 0.6 });
+              play('open', { delay: 0.06 });
+              setOpened(icon);
+            }}
           />
           <label className="bento-fact-topic" htmlFor={`fact-${icon}`}>{topic}</label>
           <div className="bento-fact-reveal">
