@@ -310,7 +310,7 @@ img {
   }
 
   .project-slot::after {
-    @apply pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--card-border-width) border-ink/25;
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--card-border-width) border-ink;
     content: '';
   }
 
