@@ -80,7 +80,7 @@ export function FactAccordion({ certificationHint }: { certificationHint: string
             aria-describedby={`hint-${icon}`}
             defaultChecked={index === 0}
             onChange={() => {
-              play('open');
+              play('close');
               setOpened(icon);
             }}
           />
