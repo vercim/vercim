@@ -1,5 +1,5 @@
 import { initializePreferences } from '@/lib/preferences';
-import { playSound, prepareSounds, unlockAudio } from '@/lib/sounds';
+import { playHoverSound, playSound, prepareSounds, unlockAudio } from '@/lib/sounds';
 
 initializePreferences();
 prepareSounds();
@@ -37,6 +37,6 @@ document.addEventListener('click', event => {
 document.addEventListener('pointerenter', (event) => {
   if (event.pointerType !== 'mouse' || event.buttons) return;
   if (!(event.target instanceof Element)) return;
-  if (event.target.matches('.project-slot')) playSound('tap');
-  if (event.target.matches('.minecraft-showcase .section-icons > li')) playSound('select');
+  if (event.target.matches('.project-slot')) playHoverSound('tap');
+  if (event.target.matches('.minecraft-showcase .section-icons > li')) playHoverSound('select');
 }, true);

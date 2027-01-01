@@ -22,6 +22,7 @@ let initialized = false;
 let warmupIndex = 0;
 let warming = false;
 let preferenceVersion = 0;
+let hoverVersion = 0;
 let lastSelect = -Infinity;
 
 function loadRenderer() {
@@ -130,7 +131,7 @@ function resumeAudio(audio: AudioContext) {
   return attempt;
 }
 
-export function unlockAudio(allowMuted = false) {
+function getAudioContext(allowMuted = false) {
   if ((!allowMuted && !getSoundEnabled()) || !window.AudioContext || !window.OfflineAudioContext) return;
   if (!context || context.state === 'closed') {
     for (const voice of voices) stopVoice(voice);
@@ -141,7 +142,13 @@ export function unlockAudio(allowMuted = false) {
       return;
     }
   }
-  void resumeAudio(context);
+  return context;
+}
+
+export function unlockAudio(allowMuted = false) {
+  hoverVersion++;
+  const audio = getAudioContext(allowMuted);
+  if (audio) void resumeAudio(audio);
 }
 
 function startVoice(audio: AudioContext, cue: Sound, buffer: AudioBuffer) {
@@ -165,23 +172,38 @@ function startVoice(audio: AudioContext, cue: Sound, buffer: AudioBuffer) {
   }
 }
 
-export function playSound(cue: Sound, allowMuted = false) {
+export function playHoverSound(cue: 'select' | 'tap') {
+  const started = performance.now();
+  if (cue === 'select' && started - lastSelect < selectInterval) return;
+  const fresh = !context || context.state === 'closed';
+  const audio = getAudioContext();
+  if (!audio) return;
+  const hover = ++hoverVersion;
+  const play = (buffer: AudioBuffer) => {
+    if (cue === 'select') lastSelect = performance.now();
+    startVoice(audio, cue, buffer);
+  };
+  const buffer = buffers.get(cue);
+  if (buffer && audio.state === 'running') {
+    play(buffer);
+    return;
+  }
+
+  // Try autoplay once. Keep gesture-driven resume independent of a blocked hover.
+  if (!fresh && audio.state !== 'running') return;
+  const version = preferenceVersion;
+  const ready = audio.state === 'running' ? undefined : audio.resume();
+  void Promise.all([loadBuffer(cue), ready]).then(([loaded]) => {
+    if (!loaded || hover !== hoverVersion || audio !== context || audio.state !== 'running') return;
+    if (version !== preferenceVersion || !getSoundEnabled() || performance.now() - started > maxDelay) return;
+    play(loaded);
+  }, () => {});
+}
+
+export function playSound(cue: Exclude<Sound, 'select'>, allowMuted = false) {
   if (!allowMuted && !getSoundEnabled()) return;
   const started = performance.now();
   const version = preferenceVersion;
-
-  if (cue === 'select') {
-    // Never attempt to unlock audio or replay a delayed hover sound.
-    if (context?.state !== 'running' || started - lastSelect < selectInterval) return;
-    const buffer = buffers.get(cue);
-    if (!buffer) {
-      void loadBuffer(cue);
-      return;
-    }
-    lastSelect = started;
-    startVoice(context, cue, buffer);
-    return;
-  }
 
   if (!context || context.state === 'closed') unlockAudio(allowMuted);
   const audio = context;

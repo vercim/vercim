@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 
 import { HeroCloudText } from '@/components/ui/hero-cloud-text';
 import type { contacts } from '@/data/social';
-import { playSound } from '@/lib/sounds';
+import { playHoverSound, playSound } from '@/lib/sounds';
 import { getMotionEnabled, subscribePreferences } from '@/lib/preferences';
 
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
@@ -49,7 +49,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
             className: 'contact-link',
             onPointerEnter: (event: React.PointerEvent) => {
               if (event.pointerType !== 'touch' && !active && !flight) {
-                if (event.pointerType === 'mouse' && !event.buttons) playSound('select');
+                if (event.pointerType === 'mouse' && !event.buttons) playHoverSound('select');
                 if (getMotionEnabled()) setFlight(platform, true);
               }
             },
