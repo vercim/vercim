@@ -6,7 +6,7 @@ import { HeroCloudText } from '@/components/ui/hero-cloud-text';
 import type { contacts } from '@/data/social';
 
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
-  const [flights, setFlights] = useState<Record<string, 'pending' | 'flying' | null>>({});
+  const [flights, setFlights] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState<{ platform: string } | null>(null);
 
   useEffect(() => {
@@ -15,14 +15,14 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
     return () => window.clearTimeout(timeout);
   }, [copied]);
 
-  function setFlight(platform: string, phase: 'pending' | 'flying' | null) {
-    setFlights(current => ({ ...current, [platform]: phase }));
+  function setFlight(platform: string, flying: boolean) {
+    setFlights(current => ({ ...current, [platform]: flying }));
   }
 
   async function copy(platform: string, text: string) {
     try {
       await navigator.clipboard.writeText(text);
-      setFlight(platform, null);
+      setFlight(platform, false);
       setCopied({ platform });
     } catch {
       setCopied(null);
@@ -36,21 +36,13 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
           const label = `${platform}: ${link ? '@' : ''}${username}`;
           const active = copied?.platform === platform;
           const flight = flights[platform];
-          function cancelPendingFlight() {
-            setFlights(current => current[platform] === 'pending'
-              ? { ...current, [platform]: null }
-              : current);
-          }
-
           const interaction = {
             className: 'contact-link',
             onPointerEnter: (event: React.PointerEvent) => {
               if (event.pointerType !== 'touch' && !active && !flight) {
-                setFlight(platform, 'pending');
+                setFlight(platform, true);
               }
             },
-            onPointerLeave: cancelPendingFlight,
-            onPointerCancel: cancelPendingFlight,
           };
           const content = (
             <>
@@ -58,8 +50,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
               <svg
                 className="contact-icon"
                 data-flying={Boolean(flight)}
-                onAnimationStart={() => setFlight(platform, 'flying')}
-                onAnimationEnd={() => setFlight(platform, null)}
+                onAnimationEnd={() => setFlight(platform, false)}
                 data-active={active}
                 viewBox="0 0 20 20"
                 fill="none"
