@@ -351,6 +351,7 @@ img {
 
   @media (hover: hover) {
     .project-slot:hover {
+      cursor: zoom-in;
       box-shadow: var(--project-shadow);
 
       > video[data-ready] {
