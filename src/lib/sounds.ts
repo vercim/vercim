@@ -8,6 +8,7 @@ type Sound = typeof cues[number];
 const maxDelay = 200;
 const maxVoices = 8;
 const selectInterval = 60;
+const interactionGain = 1.2;
 const buffers = new Map<Sound, AudioBuffer>();
 const pendingBuffers = new Map<Sound, Promise<AudioBuffer | undefined>>();
 const voices = new Set<AudioBufferSourceNode>();
@@ -48,6 +49,14 @@ function loadBuffer(cue: Sound) {
   const loading = loadRenderer()
     .then(({ renderToBuffer, plastic }) => renderToBuffer(cue, { theme: plastic, ...options }))
     .then(buffer => {
+      if (cue !== 'success' && cue !== 'error') {
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+          const samples = buffer.getChannelData(channel);
+          for (let i = 0; i < samples.length; i++) {
+            samples[i] *= interactionGain;
+          }
+        }
+      }
       buffers.set(cue, buffer);
       return buffer;
     })
