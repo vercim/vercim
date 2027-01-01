@@ -187,25 +187,80 @@ img {
   }
 
   .contact-link {
-    @apply cursor-pointer no-underline focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 focus-visible:outline-none;
+    @apply cursor-pointer whitespace-nowrap no-underline focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 focus-visible:outline-none;
+  }
+
+  .contact-icon {
+    @apply ms-3 inline-block overflow-hidden align-baseline;
+    width: 1ex;
+    height: 1ex;
   }
 
   .contact-arrow {
-    @apply pointer-events-none ms-3 inline-block align-baseline bg-current opacity-0;
-    width: 1ex;
-    aspect-ratio: 1;
-    clip-path: polygon(
-      12% 0, 100% 0, 100% 88%, 80% 88%, 80% 34%,
-      14% 100%, 0 86%, 66% 20%, 12% 20%
-    );
+    transform-origin: center;
   }
 
-  button.contact-link + .contact-arrow {
+  button.contact-link .contact-arrow {
     rotate: 180deg;
   }
 
-  .contact-arrow[data-visible='true'] {
+  .contact-check,
+  button.contact-link .contact-icon[data-active='true'] .contact-arrow {
+    opacity: 0;
+  }
+
+  .contact-icon[data-active='true'] .contact-check {
     opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a.contact-link .contact-icon[data-active='true'] .contact-arrow {
+      animation: contact-flight 520ms both;
+    }
+
+    button.contact-link .contact-arrow {
+      transition: opacity 140ms ease-out 70ms, scale 240ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 70ms;
+    }
+
+    button.contact-link .contact-icon[data-active='true'] .contact-arrow {
+      scale: 0.65;
+      transition: opacity 100ms, scale 120ms ease-in;
+    }
+
+    .contact-check {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: opacity 110ms, stroke-dashoffset 140ms ease-in;
+    }
+
+    .contact-icon[data-active='true'] .contact-check {
+      stroke-dashoffset: 0;
+      transition: opacity 80ms 80ms, stroke-dashoffset 300ms cubic-bezier(0.33, 0, 0.18, 1) 80ms;
+    }
+  }
+
+  @keyframes contact-flight {
+    0% {
+      transform: translate(0);
+      animation-timing-function: ease-out;
+    }
+    15% {
+      transform: translate(-6%, 6%);
+      animation-timing-function: ease-in;
+    }
+    45% {
+      transform: translate(105%, -105%);
+      opacity: 1;
+    }
+    46% {
+      transform: translate(-105%, 105%);
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    100% {
+      transform: translate(0);
+      opacity: 1;
+    }
   }
 
   .showcase {

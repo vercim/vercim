@@ -1,57 +1,79 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { HeroCloudText } from '@/components/ui/hero-cloud-text';
 import type { contacts } from '@/data/social';
 
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [focused, setFocused] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{ platform: string; id: number } | null>(null);
+
+  useEffect(() => {
+    if (!feedback) return;
+    const timeout = window.setTimeout(() => setFeedback(null), 1500);
+    return () => window.clearTimeout(timeout);
+  }, [feedback]);
+
+  function activate(platform: string) {
+    setFeedback(previous => ({ platform, id: (previous?.id ?? 0) + 1 }));
+  }
+
+  async function copy(platform: string, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      activate(platform);
+    } catch {
+      setFeedback(null);
+    }
+  }
 
   return (
     <HeroCloudText maskId={maskId}>
       <ul className="display-type flex flex-col items-start max-[360px]:text-2xl!" role="list">
         {Object.entries(usernames).map(([platform, { username, link, copyText = username }]) => {
           const label = `${platform}: ${link ? '@' : ''}${username}`;
-
-          const interaction = {
-            className: 'contact-link',
-            onPointerEnter: () => setHovered(platform),
-            onPointerLeave: () => setHovered(null),
-            onPointerCancel: () => setHovered(null),
-            onFocus: (event: React.FocusEvent) => {
-              if (event.currentTarget.matches(':focus-visible')) setFocused(platform);
-            },
-            onBlur: () => setFocused(null),
-          };
+          const active = feedback?.platform === platform;
+          const content = (
+            <>
+              {label}
+              <svg
+                key={link && active ? feedback.id : 0}
+                className="contact-icon"
+                data-active={active}
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="4"
+                aria-hidden="true"
+              >
+                <path className="contact-arrow" d="M1.5 18.5 18 2M2.4 2H18V17.6" />
+                {!link && <path className="contact-check" d="M1.5 10 7.5 16 18.5 3" pathLength="1" />}
+              </svg>
+            </>
+          );
 
           return (
             <li key={platform}>
               {link ? (
                 <a
-                  {...interaction}
+                  className="contact-link"
                   href={link}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => activate(platform)}
                 >
-                  {label}
+                  {content}
                 </a>
               ) : (
                 <button
                   type="button"
-                  {...interaction}
-                  aria-label={`${label} (copy to clipboard)`}
-                  onClick={() => navigator.clipboard?.writeText(copyText).catch(() => {})}
+                  className="contact-link"
+                  aria-label={active ? `${label} (copied)` : `${label} (copy to clipboard)`}
+                  onClick={() => copy(platform, copyText)}
                 >
-                  {label}
+                  {content}
                 </button>
               )}
-              <span
-                className="contact-arrow"
-                data-visible={(hovered ?? focused) === platform}
-                aria-hidden="true"
-              />
             </li>
           );
         })}
