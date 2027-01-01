@@ -1,5 +1,6 @@
 'use client';
 
+import { play } from '@anaarsonist/ruido';
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react';
 
 type ProjectShowcaseProps = ComponentPropsWithoutRef<'section'> & {
@@ -180,6 +181,7 @@ export function ProjectSlot() {
       }}
       onClick={event => {
         if (event.detail && pointerType.current === 'mouse') return;
+        play('toggle');
         setFocused(value => !value);
       }}
       onBlur={() => setFocused(false)}

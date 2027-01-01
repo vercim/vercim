@@ -1,5 +1,6 @@
 'use client';
 
+import { play } from '@anaarsonist/ruido';
 import { useEffect, useState } from 'react';
 
 import { HeroCloudText } from '@/components/ui/hero-cloud-text';
@@ -22,11 +23,14 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
   async function copy(platform: string, text: string) {
     try {
       await navigator.clipboard.writeText(text);
-      setFlight(platform, false);
-      setCopied({ platform });
     } catch {
       setCopied(null);
+      play('error');
+      return;
     }
+    setFlight(platform, false);
+    setCopied({ platform });
+    play('success');
   }
 
   return (
@@ -69,6 +73,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
               {link ? (
                 <a
                   {...interaction}
+                  data-ruido="open"
                   href={link}
                   target="_blank"
                   rel="noreferrer"

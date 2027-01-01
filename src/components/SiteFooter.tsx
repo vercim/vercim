@@ -25,7 +25,7 @@ export function SiteFooter() {
 
   return (
     <footer ref={footerRef} className="flex h-header items-center justify-center bg-dark px-5 font-normal text-on-dark">
-      <a className="site-nav site-nav-link" href="#top">go back</a>
+      <a data-ruido="tap" className="site-nav site-nav-link" href="#top">go back</a>
     </footer>
   );
 }

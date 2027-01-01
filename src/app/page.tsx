@@ -7,6 +7,7 @@ import { RobloxSection } from '@/components/RobloxSection';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { PointerParallax } from '@/components/ui/pointer-parallax';
+import { SoundEffects } from '@/components/ui/sound-effects';
 import { modAccounts } from '@/data/social';
 import { fetchModsOverview } from '@/lib/mods';
 
@@ -26,6 +27,7 @@ export default async function Home() {
       </main>
       <SiteFooter />
       <PointerParallax />
+      <SoundEffects />
     </>
   );
 }

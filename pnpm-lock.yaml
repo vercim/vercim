@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@anaarsonist/ruido':
+        specifier: 0.2.8
+        version: 0.2.8(react@19.3.1)
       '@tailwindcss/postcss':
         specifier: ^4.3.3
         version: 4.3.3
@@ -57,6 +60,17 @@ packages:
   '@alloc/quick-lru@5.3.0':
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
+
+  '@anaarsonist/ruido@0.2.8':
+    resolution: {integrity: sha512-M8MsWS5C4Nb2Ty11s0nkhvJQ8Gg/r9JkrPwmcEqyoaiKwnMS2NXZ6/UD+3KfyvEUioZMaY5BwGnGP5u6L/oTkA==}
+    peerDependencies:
+      react: '>=18'
+      vue: '>=3'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      vue:
+        optional: true
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -1860,6 +1874,10 @@ snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
 
+  '@anaarsonist/ruido@0.2.8(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
+
   '@emnapi/runtime@1.11.3':
     dependencies:
       tslib: 2.9.1
@@ -1927,8 +1945,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.5':
     optionalDependencies:
@@ -3566,7 +3583,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
       '@types/node': 22.20.5
-    optional: true
 
   shebang-command@2.0.0:
     dependencies:

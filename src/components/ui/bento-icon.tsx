@@ -59,6 +59,7 @@ export function BentoIcon({ name, topic, active }: { name: BentoIconName; topic:
       type="button"
       className="bento-icon relative"
       aria-label={`Play ${topic} animation`}
+      data-ruido="tap"
       onClick={play}
     >
       {name === 'mods' && !ready && (

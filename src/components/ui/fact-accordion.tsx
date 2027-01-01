@@ -74,6 +74,7 @@ export function FactAccordion({ certificationHint }: { certificationHint: string
           <input
             id={`fact-${icon}`}
             type="radio"
+            data-ruido="select"
             name="about-fact"
             className="absolute inset-0 z-10 size-full cursor-pointer opacity-0 checked:pointer-events-none"
             aria-describedby={`hint-${icon}`}
