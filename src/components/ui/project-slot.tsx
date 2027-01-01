@@ -26,6 +26,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
 
     function assign(video: HTMLVideoElement, src: string) {
       assigned.set(video, src);
+      video.removeAttribute('data-ready');
       video.muted = true;
       video.src = src;
     }
@@ -44,6 +45,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
 
     function release(video: HTMLVideoElement) {
       if (!assigned.delete(video)) return;
+      video.removeAttribute('data-ready');
       video.removeAttribute('src');
       video.load();
     }
@@ -95,6 +97,12 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       }
     }
 
+    function onLoadedData(event: Event) {
+      const video = event.currentTarget as HTMLVideoElement;
+      video.setAttribute('data-ready', '');
+      syncPlayback();
+    }
+
     function onError(event: Event) {
       const video = event.currentTarget as HTMLVideoElement;
       const failed = assigned.get(video);
@@ -129,7 +137,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       resize.observe(element);
       for (const video of [current, next]) {
         video.addEventListener('ended', syncPlayback);
-        video.addEventListener('loadeddata', syncPlayback);
+        video.addEventListener('loadeddata', onLoadedData);
         video.addEventListener('suspend', syncPlayback);
         video.addEventListener('error', onError);
       }
@@ -145,7 +153,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       for (const { current, next } of slots) {
         for (const video of [current, next]) {
           video.removeEventListener('ended', syncPlayback);
-          video.removeEventListener('loadeddata', syncPlayback);
+          video.removeEventListener('loadeddata', onLoadedData);
           video.removeEventListener('suspend', syncPlayback);
           video.removeEventListener('error', onError);
           release(video);

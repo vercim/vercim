@@ -315,26 +315,25 @@ img {
   }
 
   .project-slot {
-    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-dark;
+    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius);
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
     touch-action: manipulation;
   }
 
-  .project-slot::after {
-    @apply pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--card-border-width) border-dark;
-    content: '';
+  .project-slot > video {
+    opacity: 0;
   }
 
-  .project-slot > video {
+  .project-slot > video[data-ready] {
     opacity: 0.8;
   }
 
   .project-slot[aria-pressed="true"] {
     @apply shadow-xl shadow-ink/25;
 
-    > video {
+    > video[data-ready] {
       opacity: 1;
     }
   }
@@ -343,7 +342,7 @@ img {
     .project-slot:hover {
       @apply shadow-xl shadow-ink/25;
 
-      > video {
+      > video[data-ready] {
         opacity: 1;
       }
     }
