@@ -302,11 +302,16 @@ img {
   }
 
   .project-slot {
-    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10 ring-(length:--card-border-width) ring-ink/25;
+    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
     touch-action: manipulation;
+  }
+
+  .project-slot::after {
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--card-border-width) border-ink/25;
+    content: '';
   }
 
   .project-slot:has(> video[src]) {
@@ -315,8 +320,6 @@ img {
 
   .project-slot > video {
     opacity: 0.8;
-    border-radius: inherit;
-    clip-path: inset(0 round var(--frame-radius));
   }
 
   .project-slot[aria-pressed="true"] {
