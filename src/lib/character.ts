@@ -3,6 +3,7 @@ import {
   PerspectiveCamera, PointLight, Scene, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { followPointer } from '@/lib/character-motion';
 
 export type Character = 'minecraft' | 'roblox';
 
@@ -14,9 +15,9 @@ function lightScene(scene: Scene, model: Group, minecraft: boolean) {
   Object.assign(key.shadow.camera, {
     left: -extent, right: extent, top: extent, bottom: -extent, near: 0.1, far: 15,
   });
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(1024, 1024);
   key.shadow.normalBias = extent * 0.002;
-  key.shadow.radius = minecraft ? 7 : 3;
+  key.shadow.radius = minecraft ? 3.5 : 1.5;
 
   const fill = new PointLight(0xffffff, minecraft ? 2.1 : 8);
   fill.position.set(minecraft ? -0.72 : -0.6, minecraft ? -0.04 : 2.3, minecraft ? 1.32 : 3.5);
@@ -70,35 +71,35 @@ function lightScene(scene: Scene, model: Group, minecraft: boolean) {
   return key;
 }
 
-export async function renderCharacter(character: Character, canvas: HTMLCanvasElement) {
+export async function renderCharacter(character: Character, canvas: HTMLCanvasElement, signal: AbortSignal) {
   const minecraft = character === 'minecraft';
   const { scene: model } = await new GLTFLoader().loadAsync(
     minecraft ? '/models/minecraft.gltf' : '/models/roblox.glb',
   );
+  if (signal.aborted) return;
   const scene = new Scene();
   const camera = new PerspectiveCamera(12, canvas.width / canvas.height, 0.1, 60);
   camera.position.z = (minecraft ? 1.82 : 4.4) / (2 * Math.tan(camera.fov * Math.PI / 360));
 
   scene.add(model);
   const key = lightScene(scene, model, minecraft);
-  const renderer = new WebGLRenderer({ alpha: true, antialias: true });
-  try {
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = PCFShadowMap;
-    renderer.setSize(canvas.width, canvas.height);
-    renderer.render(scene, camera);
-    // Use the rendered alpha for the hard-edged silhouette behind the model.
-    const context = canvas.getContext('2d')!;
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    const x = canvas.width * (minecraft ? 0.065 : -0.024);
-    const y = canvas.height * (minecraft ? 0.04 : 0.058);
-    context.drawImage(renderer.domElement, x, y);
-    context.globalCompositeOperation = 'source-in';
-    context.fillStyle = 'rgba(0, 0, 0, 0.1)';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.globalCompositeOperation = 'source-over';
-    context.drawImage(renderer.domElement, 0, 0);
-  } finally {
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const maxWidth = canvas.width;
+  const draw = () => renderer.render(scene, camera);
+  let renderedWidth = 0;
+  const resize = () => {
+    const width = Math.min(maxWidth, Math.ceil(canvas.clientWidth * Math.min(devicePixelRatio, 2)));
+    if (!width || width === renderedWidth) return;
+    renderedWidth = width;
+    renderer.setSize(width, Math.round(width / camera.aspect), false);
+    draw();
+  };
+
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFShadowMap;
+  const observer = new ResizeObserver(resize);
+  signal.addEventListener('abort', () => {
+    observer.disconnect();
     key.shadow.dispose();
     model.traverse(part => {
       if (part instanceof Mesh && part.material instanceof MeshStandardMaterial) {
@@ -109,5 +110,9 @@ export async function renderCharacter(character: Character, canvas: HTMLCanvasEl
     });
     renderer.dispose();
     renderer.forceContextLoss();
-  }
+  }, { once: true });
+  followPointer(canvas, model, character, draw, signal);
+  canvas.addEventListener('webglcontextrestored', draw, { signal });
+  resize();
+  observer.observe(canvas);
 }

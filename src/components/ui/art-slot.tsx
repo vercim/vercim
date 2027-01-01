@@ -21,20 +21,27 @@ export function ArtSlot({ src, alt, sizes, width, height, character }: ArtSlotPr
     const canvas = ref.current;
     if (!canvas || !window.WebGL2RenderingContext || !window.IntersectionObserver) return;
 
+    const controller = new AbortController();
+    const { signal } = controller;
     const observer = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       try {
         const { renderCharacter } = await import('@/lib/character');
-        if (!canvas.isConnected) return;
-        await renderCharacter(character, canvas);
-        if (canvas.isConnected) setReady(true);
+        if (signal.aborted) return;
+        await renderCharacter(character, canvas, signal);
+        if (!signal.aborted) setReady(true);
       } catch (error) {
+        if (signal.aborted) return;
+        controller.abort();
         console.warn(`Could not render ${character} model`, error);
       }
     }, { rootMargin: '400px' });
     observer.observe(canvas);
-    return () => observer.disconnect();
+    return () => {
+      controller.abort();
+      observer.disconnect();
+    };
   }, [character]);
 
   return (
@@ -49,14 +56,19 @@ export function ArtSlot({ src, alt, sizes, width, height, character }: ArtSlotPr
         width={width}
         height={height}
       />
-      <canvas
-        ref={ref}
-        className="absolute inset-0 h-full w-full"
-        width={width}
-        height={height}
-        aria-hidden="true"
-        style={{ filter: character === 'minecraft' ? 'saturate(0.35)' : undefined }}
-      />
+      <div className="absolute inset-0 overflow-hidden [container-type:inline-size]" aria-hidden="true">
+        <canvas
+          ref={ref}
+          className="h-full w-full"
+          width={width}
+          height={height}
+          style={{
+            filter: character === 'minecraft'
+              ? 'saturate(0.35) drop-shadow(6.5cqw 6.32cqw 0 rgb(0 0 0 / 10%))'
+              : 'drop-shadow(-2.4cqw 4.19cqw 0 rgb(0 0 0 / 10%))',
+          }}
+        />
+      </div>
     </div>
   );
 }
