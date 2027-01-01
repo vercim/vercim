@@ -36,7 +36,7 @@ document.addEventListener('click', event => {
 
 document.addEventListener('pointerenter', (event) => {
   if (event.pointerType !== 'mouse' || event.buttons) return;
-  if (event.target instanceof Element && event.target.matches('.minecraft-showcase .section-icons > li')) {
+  if (event.target instanceof Element && event.target.matches('.minecraft-showcase .section-icons > li, .project-slot')) {
     playSound('select');
   }
 }, true);
