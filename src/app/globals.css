@@ -67,6 +67,10 @@ html {
 
 html[data-motion='on'] {
   scroll-behavior: smooth;
+
+  .showcase-art canvas {
+    transition: opacity 450ms ease-out;
+  }
 }
 
 html[data-near-page-end] {

@@ -3,9 +3,8 @@ import {
   PerspectiveCamera, PointLight, Scene, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { characterModels, type Character } from '@/data/characters';
 import { followPointer } from '@/lib/character-motion';
-
-export type Character = 'minecraft' | 'roblox';
 
 function lightScene(scene: Scene, model: Group, minecraft: boolean) {
   const key = new DirectionalLight(0xffffff, minecraft ? 1.28 : 5.2);
@@ -73,9 +72,7 @@ function lightScene(scene: Scene, model: Group, minecraft: boolean) {
 
 export async function renderCharacter(character: Character, canvas: HTMLCanvasElement, signal: AbortSignal) {
   const minecraft = character === 'minecraft';
-  const { scene: model } = await new GLTFLoader().loadAsync(
-    minecraft ? '/models/minecraft.gltf' : '/models/roblox.glb',
-  );
+  const { scene: model } = await new GLTFLoader().loadAsync(characterModels[character]);
   if (signal.aborted) return;
   const scene = new Scene();
   const camera = new PerspectiveCamera(12, canvas.width / canvas.height, 0.1, 60);
@@ -111,6 +108,12 @@ export async function renderCharacter(character: Character, canvas: HTMLCanvasEl
     renderer.dispose();
     renderer.forceContextLoss();
   }, { once: true });
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) {
+    await renderer.compileAsync(scene, camera);
+  } else {
+    renderer.compile(scene, camera);
+  }
+  if (signal.aborted) return;
   followPointer(canvas, model, character, draw, signal);
   canvas.addEventListener('webglcontextrestored', draw, { signal });
   resize();

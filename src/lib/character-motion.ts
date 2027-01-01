@@ -1,6 +1,6 @@
 import { Group, Object3D, Vector2, Vector3 } from 'three';
 import { getMotionEnabled, subscribePreferences } from '@/lib/preferences';
-import type { Character } from '@/lib/character';
+import type { Character } from '@/data/characters';
 
 // Keep the exported pose while adding screen-aligned axes through each joint.
 function pivot(parent: Group, center: Vector3, ...parts: Object3D[]) {

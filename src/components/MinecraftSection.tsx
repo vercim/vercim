@@ -30,9 +30,7 @@ export function MinecraftSection({ icons }: { icons: ModIcon[] }) {
 
       <ArtSlot
         character="minecraft"
-        src="/char_mc.png"
         alt="My Minecraft character"
-        sizes="(width < 42.5rem) min(100vw, 44svh), min(60svh, 34vw)"
         width={1175}
         height={1855}
       />
