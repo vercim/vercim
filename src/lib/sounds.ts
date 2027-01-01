@@ -1,7 +1,7 @@
 import { renderToBuffer, type CueName } from '@anaarsonist/ruido';
 import { plastic } from '@anaarsonist/ruido/themes/plastic';
 
-const cues = ['tap', 'open', 'close', 'toggle', 'error', 'select'] as const satisfies readonly CueName[];
+const cues = ['tap', 'open', 'toggle', 'error', 'select'] as const satisfies readonly CueName[];
 type Sound = typeof cues[number];
 
 const buffers = new Map<Sound, AudioBuffer>();
