@@ -1,12 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 import { getDefaultPreference, getMotionEnabled, getSoundEnabled, setPreference, subscribePreferences } from '@/lib/preferences';
 import { playSound } from '@/lib/sounds';
 
 export function SiteFooter() {
-  const footerRef = useRef<HTMLElement>(null);
   const motion = useSyncExternalStore(subscribePreferences, getMotionEnabled, getDefaultPreference);
   const sound = useSyncExternalStore(subscribePreferences, getSoundEnabled, getDefaultPreference);
 
@@ -17,16 +16,15 @@ export function SiteFooter() {
   }
 
   useEffect(() => {
-    const footer = footerRef.current;
-    if (!footer) return;
+    const about = document.getElementById('about');
+    if (!about) return;
 
     const root = document.documentElement;
-    // Match the native overscroll background before the footer reaches the viewport.
     const observer = new IntersectionObserver(([entry]) => {
       root.toggleAttribute('data-near-page-end', entry.isIntersecting);
-    }, { rootMargin: '0px 0px 96px 0px' });
+    });
 
-    observer.observe(footer);
+    observer.observe(about);
 
     return () => {
       observer.disconnect();
@@ -35,7 +33,7 @@ export function SiteFooter() {
   }, []);
 
   return (
-    <footer ref={footerRef} className="grid min-h-header grid-cols-[1fr_auto] items-center gap-x-4 bg-dark px-5 font-normal text-on-dark">
+    <footer className="grid min-h-header grid-cols-[1fr_auto] items-center gap-x-4 bg-dark px-5 font-normal text-on-dark">
       <div className="site-nav footer-preferences" role="group" aria-label="Preferences">
         <button type="button" className="site-nav-link cursor-pointer whitespace-nowrap" aria-label="Motion" aria-pressed={motion} onClick={() => toggle('motion', motion)}>
           motion {motion ? 'on' : 'off'}

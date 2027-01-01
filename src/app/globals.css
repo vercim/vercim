@@ -67,6 +67,10 @@ html {
 
 html[data-motion='on'] {
   scroll-behavior: smooth;
+
+  .showcase-art canvas {
+    transition: opacity 450ms ease-out;
+  }
 }
 
 html[data-near-page-end] {
@@ -107,35 +111,6 @@ img {
   -webkit-user-drag: none;
   -webkit-user-select: none;
   user-select: none;
-}
-
-html[data-motion='on'] {
-  .showcase-art {
-    transition: opacity 250ms ease;
-  }
-
-  .showcase-art:not([data-ready]) {
-    opacity: 0;
-  }
-}
-
-@media (any-pointer: fine) {
-  html[data-motion='on'] .art-slot__parallax {
-    translate: calc(var(--pointer-x, 0) * var(--parallax-x)) var(--parallax-translate-y);
-    transition: translate var(--parallax-duration) cubic-bezier(0.2, 0.65, 0.3, 1);
-  }
-
-  .art-slot__parallax[data-parallax='minecraft'] {
-    --parallax-x: 14px;
-    --parallax-translate-y: calc(var(--pointer-y, 0) * 12px);
-    --parallax-duration: 280ms;
-  }
-
-  .art-slot__parallax[data-parallax='roblox'] {
-    --parallax-x: 10px;
-    --parallax-translate-y: calc((var(--pointer-y, 0.5) - 0.5) * 12px);
-    --parallax-duration: 560ms;
-  }
 }
 
 @property --bento-progress {
@@ -235,10 +210,11 @@ html[data-motion='on'] {
 
   .contact-arrow {
     transform-origin: center;
+    transform: rotate(var(--contact-angle, 0deg));
   }
 
   button.contact-link .contact-arrow {
-    rotate: 180deg;
+    --contact-angle: 180deg;
   }
 
   .contact-check,
@@ -289,24 +265,22 @@ html[data-motion='on'] {
 
   @keyframes contact-flight {
     0% {
-      transform: translate(0);
       animation-timing-function: ease-out;
     }
     15% {
-      transform: translate(-6%, 6%);
+      transform: rotate(var(--contact-angle, 0deg)) translate(-6%, 6%);
       animation-timing-function: ease-in;
     }
     45% {
-      transform: translate(105%, -105%);
+      transform: rotate(var(--contact-angle, 0deg)) translate(105%, -105%);
       opacity: 1;
     }
     46% {
-      transform: translate(-105%, 105%);
+      transform: rotate(var(--contact-angle, 0deg)) translate(-105%, 105%);
       opacity: 0;
       animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
     }
     100% {
-      transform: translate(0);
       opacity: 1;
     }
   }
@@ -364,6 +338,11 @@ html[data-motion='on'] {
 
   .project-slot > video[data-ready] {
     opacity: 0.3;
+    filter: blur(6px);
+  }
+
+  .project-slot:focus-visible > video[data-ready] {
+    filter: none;
   }
 
   .project-slot[aria-pressed="true"] {
@@ -371,6 +350,7 @@ html[data-motion='on'] {
 
     > video[data-ready] {
       opacity: 1;
+      filter: none;
     }
   }
 
@@ -381,12 +361,14 @@ html[data-motion='on'] {
 
       > video[data-ready] {
         opacity: 1;
+        filter: none;
       }
     }
   }
 
   .project-slot[data-playing] > video[data-ready] {
     opacity: 1;
+    filter: none;
   }
 
   .project-playback {
@@ -414,7 +396,7 @@ html[data-motion='on'] {
     }
 
     .project-slot > video {
-      transition: opacity 250ms ease;
+      transition: opacity 250ms ease, filter 250ms ease;
     }
   }
 
@@ -423,8 +405,18 @@ html[data-motion='on'] {
   }
 
   @variant desktop {
+    .showcase {
+      --project-width: min(100vw / 3, clamp(26.25rem, 26vw, 50svh));
+    }
+
+    .showcase-copy,
+    .roblox-content {
+      max-width: max(36rem, var(--project-width));
+    }
+
     .project-slot {
-      width: min(100vw / 3, 26.25rem);
+      width: var(--project-width);
+      max-width: 100%;
     }
 
     .minecraft-showcase {
@@ -449,7 +441,7 @@ html[data-motion='on'] {
     }
 
     .roblox-content {
-      @apply col-start-2 row-start-1 flex w-full max-w-xl flex-col gap-8 justify-self-center pt-8 pb-12 xl:pt-10;
+      @apply col-start-2 row-start-1 flex w-full flex-col gap-8 justify-self-center pt-8 pb-12 xl:pt-10;
     }
 
     .roblox-content > .project-slot {
