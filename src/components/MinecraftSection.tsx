@@ -29,7 +29,7 @@ export function MinecraftSection({ icons }: { icons: ModIcon[] }) {
       </div>
 
       <ArtSlot
-        parallax="minecraft"
+        character="minecraft"
         src="/char_mc.png"
         alt="My Minecraft character"
         sizes="(width < 42.5rem) min(100vw, 44svh), min(60svh, 34vw)"

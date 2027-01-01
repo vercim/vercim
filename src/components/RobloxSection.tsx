@@ -38,7 +38,7 @@ export function RobloxSection() {
         <div className="roblox-visuals">
           <ProjectSlot />
           <ArtSlot
-            parallax="roblox"
+            character="roblox"
             src="/char_rbx.png"
             alt="My Roblox character"
             sizes="(width < 42.5rem) min(calc(100vw - 1rem), 70svh), 50vw"
