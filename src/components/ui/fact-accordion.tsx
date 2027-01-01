@@ -1,7 +1,8 @@
 'use client';
 
-import { play } from '@anaarsonist/ruido';
 import { useEffect, useRef, useState } from 'react';
+
+import { playSound } from '@/lib/sounds';
 
 import { BentoIcon, type BentoIconName } from '@/components/ui/bento-icon';
 
@@ -80,7 +81,7 @@ export function FactAccordion({ certificationHint }: { certificationHint: string
             aria-describedby={`hint-${icon}`}
             defaultChecked={index === 0}
             onChange={() => {
-              play('close');
+              playSound('close');
               setOpened(icon);
             }}
           />

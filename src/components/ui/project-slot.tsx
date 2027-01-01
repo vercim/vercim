@@ -1,7 +1,8 @@
 'use client';
 
-import { play } from '@anaarsonist/ruido';
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react';
+
+import { playSound } from '@/lib/sounds';
 
 type ProjectShowcaseProps = ComponentPropsWithoutRef<'section'> & {
   clips: string[];
@@ -181,7 +182,7 @@ export function ProjectSlot() {
       }}
       onClick={event => {
         if (event.detail && pointerType.current === 'mouse') return;
-        play('toggle');
+        playSound('toggle');
         setFocused(value => !value);
       }}
       onBlur={() => setFocused(false)}

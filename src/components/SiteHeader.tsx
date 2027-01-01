@@ -22,7 +22,7 @@ export function SiteHeader() {
         <ul className="site-nav" role="list">
           {sections.map((id) => (
             <li key={id}>
-              <a data-ruido="tap" className="site-nav-link" href={`#${id}`}>{id}</a>
+              <a data-sound="tap" className="site-nav-link" href={`#${id}`}>{id}</a>
             </li>
           ))}
         </ul>

@@ -1,11 +1,10 @@
 'use client';
 
-import { play } from '@anaarsonist/ruido';
 import { useEffect, useState } from 'react';
 
 import { HeroCloudText } from '@/components/ui/hero-cloud-text';
 import type { contacts } from '@/data/social';
-import { playHover } from '@/lib/sounds';
+import { playSound } from '@/lib/sounds';
 
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
   const [flights, setFlights] = useState<Record<string, boolean>>({});
@@ -26,12 +25,12 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
       await navigator.clipboard.writeText(text);
     } catch {
       setCopied(null);
-      play('error');
+      playSound('error');
       return;
     }
     setFlight(platform, false);
     setCopied(previous => ({ platform, count: (previous?.count ?? 0) + 1 }));
-    play('toggle');
+    playSound('toggle');
   }
 
   return (
@@ -45,7 +44,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
             className: 'contact-link',
             onPointerEnter: (event: React.PointerEvent) => {
               if (event.pointerType !== 'touch' && !active && !flight) {
-                if (event.pointerType === 'mouse' && !event.buttons) playHover();
+                if (event.pointerType === 'mouse' && !event.buttons) playSound('select');
                 setFlight(platform, true);
               }
             },
@@ -85,7 +84,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
               {link ? (
                 <a
                   {...interaction}
-                  data-ruido="open"
+                  data-sound="open"
                   href={link}
                   target="_blank"
                   rel="noreferrer"

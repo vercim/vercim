@@ -25,7 +25,7 @@ export function SectionIcons({ icons, unoptimized }: SectionIconsProps) {
         return (
           <li key={title}>
             {link ? (
-              <a data-ruido="open" className="block rounded-xl" href={link} target="_blank" rel="noreferrer">
+              <a data-sound="open" className="block rounded-xl" href={link} target="_blank" rel="noreferrer">
                 {icon}
               </a>
             ) : icon}
