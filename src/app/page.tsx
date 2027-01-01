@@ -1,4 +1,4 @@
-export const revalidate = 21600; // 6 hours
+export const revalidate = 86400; // 24 hours
 
 import { BentoSection } from '@/components/BentoSection';
 import { HeroSection } from '@/components/HeroSection';
@@ -11,7 +11,7 @@ import { modAccounts } from '@/data/social';
 import { fetchModsOverview } from '@/lib/mods';
 
 export default async function Home() {
-  const { projects, totalDownloads } = await fetchModsOverview(modAccounts);
+  const { icons, totalDownloads } = await fetchModsOverview(modAccounts);
 
   return (
     <>
@@ -19,7 +19,7 @@ export default async function Home() {
       <main>
         <div className="flow-root bg-frame">
           <HeroSection />
-          <MinecraftSection projects={projects} />
+          <MinecraftSection icons={icons} />
         </div>
         <RobloxSection />
         <BentoSection totalDownloads={totalDownloads} />

@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
+import { getMotionEnabled, subscribePreferences } from '@/lib/preferences';
 
 export function PointerParallax() {
   useEffect(() => {
-    const motion = window.matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const motion = window.matchMedia('(any-pointer: fine)');
     const images = document.getElementsByClassName('art-slot__parallax');
     let frame = 0;
     let position: { x: number; y: number } | null = null;
@@ -28,7 +29,7 @@ export function PointerParallax() {
     }
 
     function move(event: PointerEvent) {
-      if (!motion.matches || event.pointerType !== 'mouse') return;
+      if (!getMotionEnabled() || !motion.matches || event.pointerType !== 'mouse') return;
       position = {
         x: 1 - (2 * event.clientX) / window.innerWidth,
         y: Math.min(1, Math.max(0, 1 - event.clientY / window.innerHeight)),
@@ -45,12 +46,16 @@ export function PointerParallax() {
     window.addEventListener('blur', reset);
     document.documentElement.addEventListener('pointerleave', reset);
     motion.addEventListener('change', reset);
+    const unsubscribe = subscribePreferences(() => {
+      if (!getMotionEnabled()) reset();
+    });
 
     return () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('blur', reset);
       document.documentElement.removeEventListener('pointerleave', reset);
       motion.removeEventListener('change', reset);
+      unsubscribe();
       window.cancelAnimationFrame(frame);
     };
   }, []);

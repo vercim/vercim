@@ -65,6 +65,10 @@ html {
   background-color: var(--c-frame);
 }
 
+html[data-motion='on'] {
+  scroll-behavior: smooth;
+}
+
 html[data-near-page-end] {
   background-color: var(--c-dark);
 }
@@ -105,7 +109,7 @@ img {
   user-select: none;
 }
 
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+html[data-motion='on'] {
   .showcase-art {
     transition: opacity 250ms ease;
   }
@@ -115,8 +119,8 @@ img {
   }
 }
 
-@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .art-slot__parallax {
+@media (any-pointer: fine) {
+  html[data-motion='on'] .art-slot__parallax {
     translate: calc(var(--pointer-x, 0) * var(--parallax-x)) var(--parallax-translate-y);
     transition: translate var(--parallax-duration) cubic-bezier(0.2, 0.65, 0.3, 1);
   }
@@ -171,6 +175,16 @@ img {
     @apply underline decoration-1 underline-offset-4 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4;
   }
 
+  @media (scripting: none) {
+    .footer-preferences {
+      display: none;
+    }
+
+    footer > .site-nav-link {
+      grid-column: 1 / -1;
+    }
+  }
+
   .hero-card {
     @apply relative isolate flex scroll-mt-header flex-col justify-between gap-12 pt-10 pb-12 desktop:pt-24 desktop:pb-28 xl:pt-28 xl:pb-32;
     min-height: max(--spacing(112), calc(100svh - var(--spacing-header) - var(--frame-pad)));
@@ -182,7 +196,7 @@ img {
       opacity: 0;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
+    html[data-motion='on'] {
       .hero-card:has(canvas[data-sky-ready]):not(:focus-within) {
         transition: opacity 600ms ease-out;
       }
@@ -236,7 +250,7 @@ img {
     opacity: 1;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] {
     .contact-icon[data-flying='true'] .contact-arrow {
       animation: contact-flight 520ms;
     }
@@ -349,7 +363,7 @@ img {
   }
 
   .project-slot > video[data-ready] {
-    opacity: 0.6;
+    opacity: 0.3;
   }
 
   .project-slot[aria-pressed="true"] {
@@ -371,7 +385,30 @@ img {
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  .project-slot[data-playing] > video[data-ready] {
+    opacity: 1;
+  }
+
+  .project-playback {
+    @apply pointer-events-none absolute start-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-dark/70 text-on-dark;
+    display: none;
+  }
+
+  html[data-motion='off'] .project-slot:has(video:not([hidden])[src]) {
+    cursor: pointer;
+
+    .project-playback {
+      display: flex;
+    }
+  }
+
+  @media (hover: hover) {
+    html[data-motion='off'] .project-slot:not(:hover):not(:focus-visible) .project-playback {
+      opacity: 0;
+    }
+  }
+
+  html[data-motion='on'] {
     .project-slot {
       transition: box-shadow 250ms ease;
     }
@@ -463,13 +500,13 @@ img {
     @apply rounded-xl;
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .minecraft-showcase .section-icon {
+  @media (hover: hover) {
+    html[data-motion='on'] .minecraft-showcase .section-icon {
       transform-origin: bottom left;
       transition: rotate 200ms ease;
     }
 
-    .minecraft-showcase .section-icons li:hover .section-icon {
+    html[data-motion='on'] .minecraft-showcase .section-icons li:hover .section-icon {
       rotate: -6deg;
     }
   }
@@ -509,7 +546,7 @@ img {
   .bento-fact-reveal {
     @apply invisible grid grid-rows-[0fr];
 
-    @media (prefers-reduced-motion: no-preference) {
+    html[data-motion='on'] & {
       transition: grid-template-rows var(--bento-duration) var(--bento-easing), visibility var(--bento-duration);
     }
   }
@@ -554,7 +591,7 @@ img {
       /* Keep the row filled even when a transition reverses mid-flight. */
       flex: calc(4 * var(--bento-progress)) 0 var(--bento-closed-width);
 
-      @media (prefers-reduced-motion: no-preference) {
+      html[data-motion='on'] & {
         transition: --bento-progress var(--bento-duration) var(--bento-easing);
       }
     }
@@ -579,7 +616,7 @@ img {
       width: calc(var(--bento-open-width) - 2px);
       opacity: calc(2 * var(--bento-progress) - 0.6);
 
-      @media (prefers-reduced-motion: no-preference) {
+      html[data-motion='on'] & {
         transition: visibility var(--bento-duration);
       }
     }

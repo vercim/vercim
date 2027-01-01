@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ComponentPropsWithoutRef, type SyntheticEvent } from 'react';
 
 import { playSound } from '@/lib/sounds';
+import { getDefaultPreference, getMotionEnabled, subscribePreferences } from '@/lib/preferences';
 
 type ProjectShowcaseProps = ComponentPropsWithoutRef<'section'> & {
   clips: string[];
@@ -19,9 +20,9 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       const [current, next] = element.querySelectorAll('video');
       current.hidden = false;
       next.hidden = true;
-      return { element, current, next, visible: false, enabled: false };
+      return { element, current, next, visible: false, enabled: false, manual: false };
     });
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let motion = getMotionEnabled();
     const pool = new Set(clips);
     const assigned = new Map<HTMLVideoElement, string>();
     let remaining: string[] = [];
@@ -54,6 +55,19 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
 
     function syncPlayback() {
       const active = slots.filter(slot => slot.enabled);
+
+      if (!motion) {
+        for (const slot of active) {
+          fill(slot.current);
+          slot.next.pause();
+          if (!slot.visible || document.hidden || slot.current.ended) {
+            slot.manual = false;
+          }
+          if (!slot.manual) slot.current.pause();
+        }
+        return;
+      }
+
       for (const slot of active) {
         if (assigned.has(slot.next) && (slot.current.ended || !assigned.has(slot.current))) {
           // Keep the last frame visible until the buffered player can take over.
@@ -84,7 +98,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       }
 
       for (const { current, next, visible } of active) {
-        if (!visible || document.hidden || motion.matches) {
+        if (!visible || document.hidden) {
           current.pause();
           continue;
         }
@@ -99,6 +113,37 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       }
     }
 
+    function onPreferenceChange() {
+      const enabled = getMotionEnabled();
+      if (motion === enabled) return;
+      motion = enabled;
+      for (const slot of slots) slot.manual = false;
+      syncPlayback();
+    }
+
+    function onSlotClick(event: Event) {
+      if (motion) return;
+      const slot = slots.find(slot => slot.element === event.currentTarget);
+      if (!slot?.enabled) return;
+      const { current } = slot;
+      fill(current);
+      if (!assigned.has(current)) return;
+
+      playSound('toggle');
+      if (!current.paused) {
+        slot.manual = false;
+        current.pause();
+        return;
+      }
+
+      if (current.ended) current.currentTime = 0;
+      slot.manual = true;
+      // Start directly from the user gesture, including on mobile Safari.
+      void current.play().catch(() => {
+        if (current.paused) slot.manual = false;
+      });
+    }
+
     function onLoadedData(event: Event) {
       const video = event.currentTarget as HTMLVideoElement;
       video.setAttribute('data-ready', '');
@@ -110,6 +155,8 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       const failed = assigned.get(video);
       if (!failed || !video.error) return;
       pool.delete(failed);
+      const slot = slots.find(slot => slot.current === video);
+      if (slot) slot.manual = false;
       release(video);
       syncPlayback();
     }
@@ -127,6 +174,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       for (const slot of slots) {
         slot.enabled = slot.element.offsetWidth > 0;
         if (!slot.enabled) {
+          slot.manual = false;
           release(slot.current);
           release(slot.next);
         }
@@ -137,6 +185,7 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
     for (const { element, current, next } of slots) {
       observer.observe(element);
       resize.observe(element);
+      element.addEventListener('click', onSlotClick);
       for (const video of [current, next]) {
         video.addEventListener('ended', syncPlayback);
         video.addEventListener('loadeddata', onLoadedData);
@@ -145,14 +194,15 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
       }
     }
     document.addEventListener('visibilitychange', syncPlayback);
-    motion.addEventListener('change', syncPlayback);
+    const unsubscribe = subscribePreferences(onPreferenceChange);
 
     return () => {
       observer.disconnect();
       resize.disconnect();
       document.removeEventListener('visibilitychange', syncPlayback);
-      motion.removeEventListener('change', syncPlayback);
-      for (const { current, next } of slots) {
+      unsubscribe();
+      for (const { element, current, next } of slots) {
+        element.removeEventListener('click', onSlotClick);
         for (const video of [current, next]) {
           video.removeEventListener('ended', syncPlayback);
           video.removeEventListener('loadeddata', onLoadedData);
@@ -169,26 +219,50 @@ export function ProjectShowcase({ clips, ...props }: ProjectShowcaseProps) {
 
 export function ProjectSlot() {
   const [focused, setFocused] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const motion = useSyncExternalStore(subscribePreferences, getMotionEnabled, getDefaultPreference);
   const pointerType = useRef<string>(null);
+
+  function updatePlaying(event: SyntheticEvent<HTMLVideoElement>) {
+    const video = event.currentTarget;
+    if (!video.hidden) setPlaying(!video.paused && !video.ended);
+  }
+
+  const playbackEvents = {
+    onPlay: updatePlaying,
+    onPause: updatePlaying,
+    onEnded: updatePlaying,
+    onEmptied: updatePlaying,
+  };
 
   return (
     <button
       type="button"
       className="project-slot"
-      aria-label="Highlight gameplay"
-      aria-pressed={focused}
+      aria-label={motion ? 'Highlight gameplay' : playing ? 'Pause gameplay' : 'Play gameplay'}
+      aria-pressed={motion ? focused : undefined}
+      data-playing={!motion && playing || undefined}
       onPointerDown={event => {
         pointerType.current = event.pointerType;
       }}
       onClick={event => {
-        if (event.detail && pointerType.current === 'mouse') return;
+        if (!getMotionEnabled() || (event.detail && pointerType.current === 'mouse')) return;
         playSound('toggle');
         setFocused(value => !value);
       }}
       onBlur={() => setFocused(false)}
     >
-      <video className="pointer-events-none size-full object-cover" draggable={false} muted playsInline preload="auto" />
-      <video className="pointer-events-none size-full object-cover" draggable={false} muted playsInline preload="auto" hidden />
+      <video {...playbackEvents} className="pointer-events-none size-full object-cover" draggable={false} muted playsInline preload="auto" />
+      <video {...playbackEvents} className="pointer-events-none size-full object-cover" draggable={false} muted playsInline preload="auto" hidden />
+      {!motion && (
+        <span className="project-playback" aria-hidden="true">
+          <svg className="size-6" viewBox="0 0 24 24" fill="currentColor">
+            {playing
+              ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+              : <path d="M8 5v14l11-7z" />}
+          </svg>
+        </span>
+      )}
     </button>
   );
 }

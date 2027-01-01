@@ -1,14 +1,4 @@
-import type { ModProject } from '@/lib/mods';
-
-export type ModrinthProjectsResult =
-  | {
-      status: 'success';
-      projects: ModProject[];
-    }
-  | {
-      status: 'error';
-      message: string;
-    };
+import type { ModProjectsResult } from '@/lib/mods';
 
 interface ModrinthProjectResponse {
   title?: string;
@@ -16,7 +6,7 @@ interface ModrinthProjectResponse {
   downloads?: number;
 }
 
-export async function fetchModrinthProjects(username: string): Promise<ModrinthProjectsResult> {
+export async function fetchModrinthProjects(username: string): Promise<ModProjectsResult> {
   try {
     const res = await fetch(
       `https://api.modrinth.com/v2/user/${encodeURIComponent(username)}/projects`,
@@ -24,7 +14,7 @@ export async function fetchModrinthProjects(username: string): Promise<ModrinthP
         headers: {
           'User-Agent': 'vercim/portfolio/1.0 (contact@verc.im)',
         },
-        next: { revalidate: 21600 },
+        next: { revalidate: 86400 },
       },
     );
 

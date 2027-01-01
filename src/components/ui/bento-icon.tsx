@@ -2,6 +2,7 @@
 
 import { Lottie, type LottieHandle } from 'lottie-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { getMotionEnabled, subscribePreferences } from '@/lib/preferences';
 
 import payment from '@/assets/lottie/payment.json';
 import clock from '@/assets/lottie/clock.json';
@@ -21,15 +22,13 @@ export function BentoIcon({ name, topic, active }: { name: BentoIconName; topic:
   const marker = name === 'mods' ? 'hover-pinch' : undefined;
   const lottieRef = useRef<LottieHandle>(null);
   const [ready, setReady] = useState(false);
-  const reduceMotion = useRef(false);
-
-  useEffect(() => {
-    reduceMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }, []);
+  useEffect(() => subscribePreferences(() => {
+    if (!getMotionEnabled()) lottieRef.current?.pause();
+  }), []);
 
   const play = useCallback(() => {
     const lottie = lottieRef.current;
-    if (!lottie || reduceMotion.current) return;
+    if (!lottie || !getMotionEnabled()) return;
     if (marker) {
       lottie.playSegments({ marker });
       return;
@@ -46,7 +45,7 @@ export function BentoIcon({ name, topic, active }: { name: BentoIconName; topic:
     const lottie = lottieRef.current;
     if (!lottie) return;
     setReady(true);
-    if (active && !reduceMotion.current) {
+    if (active && getMotionEnabled()) {
       play();
       return;
     }

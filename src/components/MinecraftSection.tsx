@@ -2,13 +2,9 @@ import { ArtSlot } from '@/components/ui/art-slot';
 import { ProjectShowcase, ProjectSlot } from '@/components/ui/project-slot';
 import { SectionIcons } from '@/components/ui/section-icons';
 import gameplay from '@/data/gameplay.json';
-import type { ModProject } from '@/lib/mods';
+import type { ModIcon } from '@/lib/mods';
 
-export function MinecraftSection({ projects }: { projects: ModProject[] }) {
-  const icons = projects.flatMap(({ title, iconUrl, link }) => (
-    iconUrl ? [{ title, iconUrl, link }] : []
-  ));
-
+export function MinecraftSection({ icons }: { icons: ModIcon[] }) {
   return (
     <ProjectShowcase
       clips={gameplay.minecraft}

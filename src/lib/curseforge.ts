@@ -1,14 +1,4 @@
-import type { ModProject } from '@/lib/mods';
-
-export type CurseForgeProjectsResult =
-  | {
-      status: 'success';
-      projects: ModProject[];
-    }
-  | {
-      status: 'error';
-      message: string;
-    };
+import type { ModProjectsResult } from '@/lib/mods';
 
 interface CurseForgeAuthorResponse {
   id?: number;
@@ -39,13 +29,13 @@ const CF_WIDGET_HEADERS = {
   'User-Agent': 'vercim/portfolio/1.0 (contact@verc.im)',
 };
 
-export async function fetchCurseForgeProjects(author: string): Promise<CurseForgeProjectsResult> {
+export async function fetchCurseForgeProjects(author: string): Promise<ModProjectsResult> {
   try {
     const authorRes = await fetch(
       `https://api.cfwidget.com/author/search/${encodeURIComponent(author)}`,
       {
         headers: CF_WIDGET_HEADERS,
-        next: { revalidate: 21600 },
+        next: { revalidate: 86400 },
       },
     );
 
@@ -73,7 +63,7 @@ export async function fetchCurseForgeProjects(author: string): Promise<CurseForg
     if (typeof authorPayload.id === 'number') {
       const freshRes = await fetch(`https://api.cfwidget.com/author/${authorPayload.id}`, {
         headers: CF_WIDGET_HEADERS,
-        next: { revalidate: 21600 },
+        next: { revalidate: 86400 },
       });
 
       if (freshRes.ok) {
@@ -94,7 +84,7 @@ export async function fetchCurseForgeProjects(author: string): Promise<CurseForg
       [...new Set(projectIds)].map(async (projectId) => {
         const projectRes = await fetch(`https://api.cfwidget.com/${projectId}`, {
           headers: CF_WIDGET_HEADERS,
-          next: { revalidate: 21600 },
+          next: { revalidate: 86400 },
         });
 
         if (!projectRes.ok) {

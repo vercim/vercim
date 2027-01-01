@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { HeroCloudText } from '@/components/ui/hero-cloud-text';
 import type { contacts } from '@/data/social';
 import { playSound } from '@/lib/sounds';
+import { getMotionEnabled, subscribePreferences } from '@/lib/preferences';
 
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
   const [flights, setFlights] = useState<Record<string, boolean>>({});
@@ -15,6 +16,10 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
     const timeout = window.setTimeout(() => setCopied(null), 1500);
     return () => window.clearTimeout(timeout);
   }, [copied]);
+
+  useEffect(() => subscribePreferences(() => {
+    if (!getMotionEnabled()) setFlights({});
+  }), []);
 
   function setFlight(platform: string, flying: boolean) {
     setFlights(current => ({ ...current, [platform]: flying }));
@@ -45,7 +50,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
             onPointerEnter: (event: React.PointerEvent) => {
               if (event.pointerType !== 'touch' && !active && !flight) {
                 if (event.pointerType === 'mouse' && !event.buttons) playSound('select');
-                setFlight(platform, true);
+                if (getMotionEnabled()) setFlight(platform, true);
               }
             },
           };

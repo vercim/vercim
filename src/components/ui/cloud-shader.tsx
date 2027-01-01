@@ -1,5 +1,7 @@
 'use client';
 
+import { getMotionEnabled, subscribePreferences } from '@/lib/preferences';
+
 import { useEffect, useRef, type ReactNode } from 'react';
 
 export type CloudShaderProps = {
@@ -381,8 +383,18 @@ export const CloudShader = ({
     let needsResize = true;
     let running = true;
     let visible = true;
-    let start: number | undefined;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rendered = false;
+    let previousFrame: number | undefined;
+    let elapsed = 0;
+    let motion = getMotionEnabled();
+
+    const updateMotion = () => {
+      const enabled = getMotionEnabled();
+      if (motion === enabled) return;
+      motion = enabled;
+      previousFrame = undefined;
+      requestDraw();
+    };
 
     const requestDraw = () => {
       if (running && visible && resizeTimer === undefined && !frame) frame = requestAnimationFrame(draw);
@@ -407,7 +419,7 @@ export const CloudShader = ({
     };
 
     const scheduleResize = () => {
-      if (start === undefined) {
+      if (!rendered) {
         requestDraw();
         return;
       }
@@ -431,9 +443,8 @@ export const CloudShader = ({
       needsResize = false;
 
       const p = paramsRef.current;
-      const firstFrame = start === undefined;
-      start ??= now;
-      const elapsed = reduceMotion.matches ? 0 : ((now - start) / 1000) * p.speed;
+      if (motion && previousFrame !== undefined) elapsed += ((now - previousFrame) / 1000) * p.speed;
+      previousFrame = motion ? now : undefined;
       const cloud = parseHex(p.cloudColor);
       const skyTop = parseHex(p.skyTopColor);
       const skyBottom = parseHex(p.skyBottomColor);
@@ -448,18 +459,22 @@ export const CloudShader = ({
           mask.ready = true;
         }
       }
-      if (firstFrame) canvas.dataset.skyReady = 'rendered';
-      if (!reduceMotion.matches) requestDraw();
+      if (!rendered) {
+        canvas.dataset.skyReady = 'rendered';
+        rendered = true;
+      }
+      if (motion) requestDraw();
     };
 
     const resizeObserver = new ResizeObserver(scheduleResize);
     resizeObserver.observe(canvas);
     for (const { group } of masks) resizeObserver.observe(group);
-    reduceMotion.addEventListener('change', requestDraw);
+    const unsubscribe = subscribePreferences(updateMotion);
 
     // Stop rendering while the canvas is off screen.
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      previousFrame = undefined;
       requestDraw();
     });
     visibilityObserver.observe(canvas);
@@ -469,7 +484,7 @@ export const CloudShader = ({
       delete canvas.dataset.skyReady;
       window.clearTimeout(resizeTimer);
       cancelAnimationFrame(frame);
-      reduceMotion.removeEventListener('change', requestDraw);
+      unsubscribe();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       disableMasks();

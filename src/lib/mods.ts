@@ -9,8 +9,18 @@ export interface ModProject {
   link?: string;
 }
 
-export interface ModsOverview {
-  projects: ModProject[];         // Most downloaded first.
+export type ModProjectsResult =
+  | { status: 'success'; projects: ModProject[] }
+  | { status: 'error'; message: string };
+
+export interface ModIcon {
+  title: string;
+  iconUrl: string;
+  link?: string;
+}
+
+interface ModsOverview {
+  icons: ModIcon[];
   totalDownloads: number | null;
 }
 
@@ -50,14 +60,15 @@ export async function fetchModsOverview(accounts: {
   }
 
   const projects = [...byTitle.values()].sort((first, second) => second.downloads - first.downloads);
+  const icons = await Promise.all(projects.map(async ({ title, iconUrl, link }) => {
+    const url = await staticModIcon(iconUrl);
+    return url ? { title, iconUrl: url, link } : null;
+  }));
 
   return {
     totalDownloads: results.every((result) => result.status === 'success')
       ? projects.reduce((total, project) => total + project.downloads, 0)
       : null,
-    projects: await Promise.all(projects.map(async (project) => ({
-      ...project,
-      iconUrl: await staticModIcon(project.iconUrl),
-    }))),
+    icons: icons.filter((icon) => icon !== null),
   };
 }

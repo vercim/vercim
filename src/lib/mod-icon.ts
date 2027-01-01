@@ -10,7 +10,7 @@ export async function staticModIcon(iconUrl: string | null): Promise<string | nu
     if (url.protocol !== 'https:' || url.port || !iconHosts.has(url.hostname)) return null;
 
     const response = await fetch(url, {
-      next: { revalidate: 21600 },
+      next: { revalidate: 86400 },
       redirect: 'error',
       signal: AbortSignal.timeout(5000),
     });
