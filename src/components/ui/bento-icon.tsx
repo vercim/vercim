@@ -1,7 +1,7 @@
 'use client';
 
 import { Lottie, type LottieHandle } from 'lottie-react';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import payment from '@/assets/lottie/payment.json';
 import clock from '@/assets/lottie/clock.json';
@@ -20,6 +20,7 @@ export type BentoIconName = keyof typeof animations;
 export function BentoIcon({ name, topic, active }: { name: BentoIconName; topic: string; active: boolean }) {
   const marker = name === 'mods' ? 'hover-pinch' : undefined;
   const lottieRef = useRef<LottieHandle>(null);
+  const [ready, setReady] = useState(false);
   const reduceMotion = useRef(false);
 
   useEffect(() => {
@@ -44,6 +45,7 @@ export function BentoIcon({ name, topic, active }: { name: BentoIconName; topic:
   const handleReady = () => {
     const lottie = lottieRef.current;
     if (!lottie) return;
+    setReady(true);
     if (active && !reduceMotion.current) {
       play();
       return;
@@ -55,11 +57,26 @@ export function BentoIcon({ name, topic, active }: { name: BentoIconName; topic:
   return (
     <button
       type="button"
-      className="bento-icon"
+      className="bento-icon relative"
       aria-label={`Play ${topic} animation`}
       onClick={play}
     >
+      {name === 'mods' && !ready && (
+        <svg
+          aria-hidden="true"
+          className="absolute inset-0 size-full"
+          viewBox="0 0 240 240"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="15"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M120 27.5 212.5 82.5 120 137.5 27.5 82.5Z M27.5 122.5 120 177.5 212.5 122.5 M27.5 162.5 120 217.5 212.5 162.5" />
+        </svg>
+      )}
       <Lottie
+        className={name === 'mods' && !ready ? 'opacity-0' : undefined}
         aria-hidden="true"
         lottieRef={lottieRef}
         src={animations[name]}
