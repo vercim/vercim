@@ -9,7 +9,7 @@ import { playHover } from '@/lib/sounds';
 
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
   const [flights, setFlights] = useState<Record<string, boolean>>({});
-  const [copied, setCopied] = useState<{ platform: string } | null>(null);
+  const [copied, setCopied] = useState<{ platform: string; count: number } | null>(null);
 
   useEffect(() => {
     if (!copied) return;
@@ -30,7 +30,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
       return;
     }
     setFlight(platform, false);
-    setCopied({ platform });
+    setCopied(previous => ({ platform, count: (previous?.count ?? 0) + 1 }));
     play('toggle');
   }
 
@@ -56,7 +56,6 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
               <svg
                 className="contact-icon"
                 data-flying={Boolean(flight)}
-                onAnimationEnd={() => setFlight(platform, false)}
                 data-active={active}
                 viewBox="0 0 20 20"
                 fill="none"
@@ -64,8 +63,19 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
                 strokeWidth="4"
                 aria-hidden="true"
               >
-                <path className="contact-arrow" d="M1.5 18.5 18 2M2.4 2H18V17.6" />
-                {!link && <path className="contact-check" d="M1.5 10 7.5 16 18.5 3" pathLength="1" />}
+                <path
+                  className="contact-arrow"
+                  d="M1.5 18.5 18 2M2.4 2H18V17.6"
+                  onAnimationEnd={() => setFlight(platform, false)}
+                />
+                {!link && (
+                  <path
+                    key={active ? copied.count : 0}
+                    className="contact-check"
+                    d="M1.5 10 7.5 16 18.5 3"
+                    pathLength="1"
+                  />
+                )}
               </svg>
             </>
           );
