@@ -338,7 +338,7 @@ img {
 
   .project-slot > video[data-ready] {
     opacity: 0.3;
-    filter: blur(4px);
+    filter: blur(6px);
   }
 
   .project-slot:focus-visible > video[data-ready] {
