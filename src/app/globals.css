@@ -228,7 +228,7 @@ img {
 
   @media (prefers-reduced-motion: no-preference) {
     .contact-icon[data-flying='true'] .contact-arrow {
-      animation: contact-flight 520ms 150ms;
+      animation: contact-flight 520ms;
     }
 
     button.contact-link .contact-arrow {
@@ -302,7 +302,7 @@ img {
   }
 
   .project-slot {
-    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10;
+    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
@@ -348,10 +348,6 @@ img {
     .project-slot > video {
       transition: opacity 250ms ease;
     }
-  }
-
-  .roblox-showcase .project-slot:not(:has(> video[src])) {
-    background: color-mix(in srgb, var(--c-roblox-accent) 82%, white);
   }
 
   .roblox-visuals .showcase-art {
