@@ -452,6 +452,7 @@ img {
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .minecraft-showcase .section-icon {
+      transform-origin: bottom left;
       transition: rotate 200ms ease;
     }
 
