@@ -18,6 +18,7 @@
   --c-sky-bottom: #8cbfe8;
 
   --frame-pad: 0.5rem;
+  --card-border-width: 2px;
   --frame-radius: var(--radius-2xl);
   --inset-start: 1.5rem;
   --inset-end: 1.5rem;
@@ -301,7 +302,7 @@ img {
   }
 
   .project-slot {
-    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10 ring-1 ring-ink/10;
+    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10 ring-(length:--card-border-width) ring-ink/35;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
@@ -448,7 +449,7 @@ img {
   }
 
   .bento-fact {
-    @apply relative min-w-0 overflow-hidden rounded-2xl border border-bento-border bg-bento-card;
+    @apply relative min-w-0 overflow-hidden rounded-2xl border-(length:--card-border-width) border-bento-border bg-bento-card;
   }
 
   .bento-fact:has(input:focus-visible) {
