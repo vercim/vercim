@@ -302,7 +302,7 @@ img {
   }
 
   .project-slot {
-    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10 ring-(length:--card-border-width) ring-ink/35;
+    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10 ring-(length:--card-border-width) ring-ink/25;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
