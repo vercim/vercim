@@ -6,7 +6,7 @@ import { HeroCloudText } from '@/components/ui/hero-cloud-text';
 import type { contacts } from '@/data/social';
 
 export function ContactList({ maskId, usernames }: { maskId: string; usernames: typeof contacts }) {
-  const [hovered, setHovered] = useState<string | null>(null);
+  const [flights, setFlights] = useState<Record<string, 'pending' | 'flying' | null>>({});
   const [copied, setCopied] = useState<{ platform: string } | null>(null);
 
   useEffect(() => {
@@ -15,10 +15,14 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
     return () => window.clearTimeout(timeout);
   }, [copied]);
 
+  function setFlight(platform: string, phase: 'pending' | 'flying' | null) {
+    setFlights(current => ({ ...current, [platform]: phase }));
+  }
+
   async function copy(platform: string, text: string) {
     try {
       await navigator.clipboard.writeText(text);
-      setHovered(current => current === platform ? null : current);
+      setFlight(platform, null);
       setCopied({ platform });
     } catch {
       setCopied(null);
@@ -31,20 +35,31 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
         {Object.entries(usernames).map(([platform, { username, link, copyText = username }]) => {
           const label = `${platform}: ${link ? '@' : ''}${username}`;
           const active = copied?.platform === platform;
+          const flight = flights[platform];
+          function cancelPendingFlight() {
+            setFlights(current => current[platform] === 'pending'
+              ? { ...current, [platform]: null }
+              : current);
+          }
+
           const interaction = {
             className: 'contact-link',
             onPointerEnter: (event: React.PointerEvent) => {
-              if (event.pointerType !== 'touch' && !active) setHovered(platform);
+              if (event.pointerType !== 'touch' && !active && !flight) {
+                setFlight(platform, 'pending');
+              }
             },
-            onPointerLeave: () => setHovered(null),
-            onPointerCancel: () => setHovered(null),
+            onPointerLeave: cancelPendingFlight,
+            onPointerCancel: cancelPendingFlight,
           };
           const content = (
             <>
               {label}
               <svg
                 className="contact-icon"
-                data-flying={hovered === platform}
+                data-flying={Boolean(flight)}
+                onAnimationStart={() => setFlight(platform, 'flying')}
+                onAnimationEnd={() => setFlight(platform, null)}
                 data-active={active}
                 viewBox="0 0 20 20"
                 fill="none"

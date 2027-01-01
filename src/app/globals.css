@@ -228,7 +228,7 @@ img {
 
   @media (prefers-reduced-motion: no-preference) {
     .contact-icon[data-flying='true'] .contact-arrow {
-      animation: contact-flight 520ms;
+      animation: contact-flight 520ms 150ms;
     }
 
     button.contact-link .contact-arrow {
