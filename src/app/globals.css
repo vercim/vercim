@@ -18,7 +18,7 @@
   --c-sky-bottom: #8cbfe8;
 
   --frame-pad: 0.5rem;
-  --card-border-width: 2px;
+  --card-border-width: 1px;
   --frame-radius: var(--radius-2xl);
   --inset-start: 1.5rem;
   --inset-end: 1.5rem;
@@ -484,7 +484,7 @@ img {
     background: color-mix(in srgb, var(--c-on-dark) 10%, var(--c-dark));
 
     .bento-fact-reveal { @apply visible grid-rows-[1fr]; }
-    .bento-icon { @apply visible; }
+    .bento-icon { @apply pointer-events-auto; }
 
     @variant max-desktop {
       .bento-fact-topic::after { content: none; }
@@ -492,7 +492,7 @@ img {
   }
 
   .bento-icon {
-    @apply invisible aspect-square w-full cursor-pointer focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2;
+    @apply pointer-events-none aspect-square w-full cursor-pointer focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2;
   }
 
   .bento-fact-content .bento-icon {
