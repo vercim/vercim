@@ -326,6 +326,7 @@ img {
 
   .project-slot {
     @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius);
+    --project-shadow: -0.75rem 1.25rem 0 rgb(0 0 0 / 10%);
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
@@ -341,7 +342,7 @@ img {
   }
 
   .project-slot[aria-pressed="true"] {
-    @apply shadow-xl shadow-ink/25;
+    box-shadow: var(--project-shadow);
 
     > video[data-ready] {
       opacity: 1;
@@ -350,7 +351,7 @@ img {
 
   @media (hover: hover) {
     .project-slot:hover {
-      @apply shadow-xl shadow-ink/25;
+      box-shadow: var(--project-shadow);
 
       > video[data-ready] {
         opacity: 1;
