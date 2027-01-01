@@ -297,12 +297,25 @@ img {
     @apply max-w-xl;
   }
 
+  .roblox-background {
+    background: linear-gradient(
+      to bottom in srgb,
+      var(--c-frame) 10%,
+      color-mix(in srgb, var(--c-frame), var(--c-dark) 5%) 23%,
+      color-mix(in srgb, var(--c-frame), var(--c-dark) 20%) 34%,
+      color-mix(in srgb, var(--c-frame), var(--c-dark) 50%) 48%,
+      color-mix(in srgb, var(--c-frame), var(--c-dark) 80%) 62%,
+      color-mix(in srgb, var(--c-frame), var(--c-dark) 95%) 77%,
+      var(--c-dark) 90%
+    );
+  }
+
   .roblox-showcase {
     @apply bg-roblox-accent pt-12 text-on-dark desktop:pt-8 xl:pt-10;
   }
 
   .project-slot {
-    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink;
+    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-dark;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
@@ -310,12 +323,8 @@ img {
   }
 
   .project-slot::after {
-    @apply pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--card-border-width) border-ink;
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--card-border-width) border-dark;
     content: '';
-  }
-
-  .project-slot:has(> video[src]) {
-    background: transparent;
   }
 
   .project-slot > video {

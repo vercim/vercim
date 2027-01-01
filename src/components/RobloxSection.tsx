@@ -10,7 +10,7 @@ const robloxIcons = [
 
 export function RobloxSection() {
   return (
-    <div className="flow-root bg-linear-to-b/srgb from-frame to-dark">
+    <div className="flow-root roblox-background">
       <ProjectShowcase
         clips={gameplay.roblox}
         id="games"
