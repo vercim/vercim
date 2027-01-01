@@ -563,7 +563,7 @@ img {
     .bento-fact-reveal {
       @apply absolute inset-y-0 start-0 block;
       /* Keep line breaks stable and fade in only after the vertical label disappears. */
-      width: calc(var(--bento-open-width) - 2px);
+      width: calc(var(--bento-open-width) - 2 * var(--card-border-width));
       opacity: calc(2 * var(--bento-progress) - 0.6);
 
       @media (prefers-reduced-motion: no-preference) {
@@ -572,11 +572,11 @@ img {
     }
 
     .bento-fact-content {
-      @apply absolute inset-0 flex-col items-start gap-2 px-5 pt-16 pb-5;
+      @apply absolute inset-0 items-center gap-5 py-5;
     }
 
     .bento-fact-content .bento-icon {
-      @apply order-none my-auto w-24 max-w-full self-center lg:w-32 xl:w-40;
+      width: min(30%, --spacing(40));
     }
   }
 }
