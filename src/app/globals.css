@@ -234,7 +234,7 @@ img {
   }
 
   .project-slot {
-    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10;
+    @apply relative isolate aspect-3/2 w-full max-w-xl overflow-hidden rounded-(--frame-radius) bg-ink/10 ring-1 ring-bento-border;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
