@@ -31,7 +31,7 @@ export function ContactList({ maskId, usernames }: { maskId: string; usernames: 
     }
     setFlight(platform, false);
     setCopied({ platform });
-    play('success');
+    play('toggle');
   }
 
   return (
