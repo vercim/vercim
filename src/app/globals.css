@@ -166,6 +166,18 @@ img {
     clip-path: inset(0 round var(--frame-radius));
   }
 
+  @media (scripting: enabled) {
+    .hero-card:not(:has(canvas[data-sky-ready])):not(:focus-within) {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-card:has(canvas[data-sky-ready]):not(:focus-within) {
+        transition: opacity 600ms ease-out;
+      }
+    }
+  }
+
   .hero-cloud-text {
     @apply relative w-fit max-w-full;
   }

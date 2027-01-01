@@ -339,7 +339,12 @@ export const CloudShader = ({
     if (!canvas) return;
 
     const sky = createRenderer(canvas.getContext('webgl', webGLAttributes), 'sky');
-    if (!sky) return;
+    if (!sky) {
+      canvas.dataset.skyReady = 'fallback';
+      return () => {
+        delete canvas.dataset.skyReady;
+      };
+    }
 
     // WebKit can bypass SVG filters on composited WebGL layers.
     const cssCanvasDocument = document as CSSCanvasDocument;
@@ -426,6 +431,7 @@ export const CloudShader = ({
       needsResize = false;
 
       const p = paramsRef.current;
+      const firstFrame = start === undefined;
       start ??= now;
       const elapsed = reduceMotion.matches ? 0 : ((now - start) / 1000) * p.speed;
       const cloud = parseHex(p.cloudColor);
@@ -442,6 +448,7 @@ export const CloudShader = ({
           mask.ready = true;
         }
       }
+      if (firstFrame) canvas.dataset.skyReady = 'rendered';
       if (!reduceMotion.matches) requestDraw();
     };
 
@@ -459,6 +466,7 @@ export const CloudShader = ({
 
     return () => {
       running = false;
+      delete canvas.dataset.skyReady;
       window.clearTimeout(resizeTimer);
       cancelAnimationFrame(frame);
       reduceMotion.removeEventListener('change', requestDraw);
