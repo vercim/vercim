@@ -432,6 +432,16 @@ img {
     @apply rounded-xl;
   }
 
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .minecraft-showcase .section-icon {
+      transition: rotate 200ms ease;
+    }
+
+    .minecraft-showcase .section-icons li:hover .section-icon {
+      rotate: -6deg;
+    }
+  }
+
   .bento-layout {
     @apply mx-auto grid w-full max-w-7xl items-center gap-10 desktop:gap-6 lg:gap-12;
     @variant lg {
